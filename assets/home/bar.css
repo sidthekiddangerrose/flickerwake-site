@@ -1,0 +1,70 @@
+/* The playable fight on flickerwake.com. Colors and type come from the page (site-v2.css); the values after the commas are only for this draft page. */
+.duel{--ink:#0d0a0c;--text:#efe7dc;--muted:#b9ab9b;--ember:#f0913f;--ember-hi:#ffc07a;--gold:#d9b06a;--ice:#cfeaf5;--focus:#ffd59e;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  max-width:1120px;margin:0 auto;padding:clamp(48px,8vw,104px) 20px;color:var(--text);text-align:center}
+.duel-words{max-width:38em;margin:0 auto clamp(20px,3vw,36px)}
+.duel-words h2{font-family:var(--serif);font-size:clamp(2rem,4.4vw,3.2rem);font-weight:600;line-height:1.1;margin:0 0 .4em}
+.duel-words p{margin:0;font-size:1.06rem;line-height:1.65}
+.duel [hidden]{display:none!important}
+
+/* the box: all places are shares of the stone frame */
+.duel-box{position:relative;width:min(100%,900px,calc((100svh - 150px)*1.243));min-width:0;aspect-ratio:1100/885;margin:0 auto;container-type:inline-size;font-family:var(--serif);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.duel-frame{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.duel-scene{isolation:isolate;position:absolute;left:14%;right:14%;top:17.5%;bottom:14.4%;overflow:hidden;background:#171316}
+.duel-still,.duel-films video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 32%}
+.duel-films{position:absolute;inset:0;isolation:isolate}
+.duel-films video{opacity:0;transition:opacity .14s linear}
+.duel-films video.on{opacity:1}
+.duel-bar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.duel-hurt{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(110,14,8,.78));transition:opacity .5s ease}
+.duel-hurt.on{opacity:var(--deep,1);transition-duration:.16s}
+.duel-call{position:absolute;left:0;right:0;top:72%;margin:0;font-size:clamp(1.15rem,3.5cqi,1.9rem);font-weight:600;line-height:1.15;color:var(--gold);text-shadow:0 1px 2px #000,0 0 14px rgba(0,0,0,.85);opacity:0;transition:opacity .25s}
+.duel-call.on{opacity:1}
+.duel-call.guard{color:var(--ice)}
+.duel-call small{display:block;font-size:.62em;font-weight:500;color:#eadfce;margin-top:.15em}
+
+.duel-top{position:absolute;left:15%;right:15%;top:0;height:18%}
+.duel-name{position:absolute;left:0;right:0;top:27%;margin:0;font-size:clamp(1rem,3cqi,1.6rem);font-weight:600;line-height:1.1;color:var(--gold);letter-spacing:.04em;text-shadow:0 1px 3px #000}
+.duel-hp{position:absolute;height:3.1%;min-height:14px;background:#120709;border:1px solid rgba(0,0,0,.75);border-radius:5px;overflow:hidden;font-size:clamp(.72rem,1.75cqi,.95rem)}
+.duel-hp-wolf{left:3%;right:3%;top:73%;height:17%}
+.duel-hp-you{left:20%;right:20%;bottom:2.1%}
+.duel-fill{position:absolute;inset:0;transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.3,1);background:linear-gradient(90deg,#8f0a4c,#e23a7c 70%,#f59ac0)}
+.duel-hp-you .duel-fill{background:linear-gradient(90deg,#c8692b,#f5a856)}
+.duel-num{position:absolute;inset:0;display:grid;place-items:center;color:#fff4e6;font-weight:600;line-height:1;text-shadow:0 1px 2px #000,0 0 3px #000}
+
+/* the three moves stand on the ledge */
+.duel-moves{position:absolute;left:0;right:0;bottom:6.6%;display:flex;justify-content:center;gap:clamp(18px,6cqi,56px)}
+.duel-moves button{position:relative;width:clamp(50px,9.8cqi,88px);padding:0;border:0;background:none;color:#f3e6d2;font:600 clamp(.82rem,1.9cqi,1rem)/1.1 var(--serif);cursor:pointer;touch-action:manipulation}
+.duel-moves img{display:block;width:100%;height:auto;border-radius:8px;transition:filter .15s,transform .15s}
+.duel-moves span{display:block;margin-top:.3em;text-shadow:0 1px 2px #000,0 0 6px #000}
+@media (hover:hover){.duel-moves button:not([aria-disabled=true]):hover img{filter:brightness(1.22)}}
+.duel-moves button:active img{transform:translateY(2px)}
+.duel-moves button[aria-disabled=true]{cursor:default}
+.duel-moves button[aria-disabled=true] img{filter:brightness(.5) saturate(.6)}
+.duel-moves button[aria-disabled=true] span{color:#a99c8c}
+.duel-moves button.live img{filter:brightness(1.35);box-shadow:0 0 0 2px var(--focus),0 0 26px rgba(255,170,80,.55)}
+.duel-moves button.live span{color:var(--focus)}
+.duel-moves button.ready::after{content:"";position:absolute;right:-5px;top:-5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff0c8,#ff9b3d 55%,#a83b0a);box-shadow:0 0 12px #ff9b3d}
+.duel :focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:6px}
+
+.duel-end{position:absolute;left:14%;right:14%;top:17.5%;bottom:14.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;padding:12px;background:rgba(10,7,9,.66);animation:duelin .6s ease both}
+@keyframes duelin{from{opacity:0}}
+.duel-end p{margin:0}
+.duel-end-h{font-size:clamp(1.5rem,4.8cqi,2.5rem);font-weight:600;line-height:1.1;color:#f6dcb8}
+.duel-end-h:focus{outline:none}
+.duel-end-p{font-size:clamp(.95rem,2.2cqi,1.12rem);max-width:26em;line-height:1.45}
+.duel-end-b{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:.7em}
+.duel .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font:650 1rem/1 var(--serif);text-decoration:none;cursor:pointer;border:0}
+.duel .btn-primary{background:linear-gradient(180deg,#ffb15e,#e2792a);color:#1d0d03}
+.duel .btn-ghost{background:rgba(13,10,12,.55);color:var(--text);border:1px solid rgba(239,231,220,.45)}
+.duel-say{min-height:3.1em;max-width:34em;margin:18px auto 0;font-size:1.06rem;line-height:1.5}
+
+/* phone: the frame stands taller, as in the game, the outer stone steps run past the edge, the buttons come under the thumbs */
+@media (max-width:640px){
+  .duel{padding-left:0;padding-right:0;overflow:hidden}
+  .duel-words,.duel-say{padding:0 20px}
+  .duel-box{width:112vw;margin-left:-6vw;aspect-ratio:1/1.04;margin-bottom:112px}
+  .duel-moves{bottom:-104px;gap:22px}
+  .duel-moves button{width:76px;font-size:1rem}
+  .duel-hp-wolf{top:71%;height:19%}
+}
+@media (prefers-reduced-motion:reduce){.duel *{animation:none!important}.duel-films video,.duel-moves img{transition:none}}

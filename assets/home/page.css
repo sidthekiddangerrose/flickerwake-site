@@ -1,0 +1,156 @@
+/* flickerwake.com, start page "Carry the flame". One rule for color: the world is cold night; anything warm comes from a fire. */
+@property --r{syntax:"<length>";inherits:false;initial-value:300px}
+:root{--night:#0a1720;--deep:#061017;--mist:#1c3442;--moon:#a9c4d2;--bone:#f3e8d8;--flame:#ffb45c;--ember:#dc6a26;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--side:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box}
+html{background:var(--night);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--bone);font:400 1.125rem/1.6 var(--serif);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+h1,h2,p,ul,blockquote{margin:0;padding:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:20;padding:12px 18px;background:var(--bone);color:#201409}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--flame);outline-offset:4px}
+
+/* buttons */
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font:600 1.1rem/1.1 var(--serif);text-decoration:none;border-radius:3px}
+.b-fire{color:#241003;background:linear-gradient(180deg,#ffc676,#ee8a34 62%,#d9691f);box-shadow:0 0 34px rgba(255,140,50,.28)}
+.b-lock{color:var(--moon);background:rgba(6,16,23,.62);box-shadow:inset 0 0 0 1px rgba(169,196,210,.36);cursor:default}
+.stay{transition:opacity .3s,visibility .3s;position:fixed;right:var(--side);top:18px;z-index:10;padding:9px 16px;font-size:1rem;line-height:1.2;color:var(--bone);text-decoration:none;background:rgba(6,16,23,.9);border-radius:3px;box-shadow:inset 0 0 0 1px rgba(243,232,216,.3)}
+.stay.off{opacity:0;visibility:hidden}
+@media (hover:hover){.b-fire:hover{background:linear-gradient(180deg,#ffd694,#f79a45 62%,#e2752a)}.stay:hover{color:#241003;background:var(--flame)}}
+
+/* first screen: Alden looks at the wolf, and the wolf can be fought */
+.first{position:relative;isolation:isolate;min-height:max(640px,100svh);display:grid;grid-template-columns:minmax(290px,23vw) 1fr minmax(0,min(50vw,calc((100svh - 170px)*1.243),860px));align-items:center;padding:0 var(--side);overflow:hidden}
+.first-night{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 0;z-index:-3}
+/* the wolf's fire is the only warm light here: it falls on the trees and hangs in the mist beside the stone frame, and gets weaker toward the left */
+.first{--duel:min(50vw,calc((100svh - 170px)*1.243),860px);--fire:calc(100% - var(--side) - var(--duel) + 2vw)}
+.first-lit{z-index:-3;filter:sepia(1) saturate(3.4) hue-rotate(-14deg) brightness(1.9) contrast(1.1);-webkit-mask-image:radial-gradient(34vw 62svh at var(--fire) 60%,#000 12%,rgba(0,0,0,.5) 48%,transparent);mask-image:radial-gradient(34vw 62svh at var(--fire) 60%,#000 12%,rgba(0,0,0,.5) 48%,transparent)}
+.first-haze{position:absolute;z-index:-1;max-width:none;width:62vw;height:44svh;right:calc(var(--side) + var(--duel) - 6vw);bottom:-3svh;pointer-events:none}
+.first::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(27vw 54svh at var(--fire) 62%,rgba(255,142,58,.42),rgba(214,92,30,.2) 45%,transparent 78%),radial-gradient(70% 90% at 82% 58%,rgba(196,84,26,.3),transparent 70%),linear-gradient(180deg,rgba(10,23,32,.25),rgba(10,23,32,.05) 40%,var(--night) 98%)}
+.first-alden{position:absolute;z-index:-1;bottom:0;right:calc(var(--side) + min(50vw,calc((100svh - 170px)*1.243),860px) - 9.700vw);height:min(76svh,46.500vw);width:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 3%,#000 40%),linear-gradient(#000 78%,transparent 99%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 3%,#000 40%),linear-gradient(#000 78%,transparent 99%);mask-composite:intersect}
+.first-words{grid-column:1;padding:24px 0}
+.first-words{align-self:center;transform:translateY(-3svh)}
+.first-words h1 img{width:min(100%,21.500vw,360px);margin-left:-6px}
+.line{font-size:clamp(1.7rem,2.350vw,2.3rem);line-height:1.15;font-weight:500;margin:.55em 0 .5em;text-wrap:balance}
+.hook{text-wrap:balance;max-width:min(17em,19.500vw);color:#dbe5ea;line-height:1.5}
+.date{font-size:clamp(2.1rem,3vw,2.900rem);line-height:1.1;font-weight:500;color:var(--flame);margin:.8em 0 .5em}
+.first .acts{flex-direction:column;align-items:stretch;max-width:min(300px,21vw)}
+.first .b{padding:0 14px}
+.first .duel{grid-column:3;max-width:none;width:100%;margin:0;padding:26px 0 0}
+@media (min-width:641px){.first .duel-box{width:100%}}
+.first .duel-say{min-height:3em;margin-top:12px;text-shadow:0 1px 8px var(--night)}
+
+/* the people: cold until the light reaches them */
+.people{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(56px,8vh,110px);background:var(--night)}
+.people-ring{position:absolute;inset:0;width:100%;height:88%;object-fit:cover;object-position:50% 40%;z-index:-2;opacity:.62}
+.people::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--night),rgba(10,23,32,.15) 26%,rgba(10,23,32,.35) 56%,var(--night) 78%)}
+.people-head{padding:0 var(--side)}
+.people-head h2,.last h2{font-size:clamp(2.1rem,4.600vw,4.300rem);line-height:1.04;font-weight:500;text-wrap:balance}
+.people-hint{margin-top:.7em;color:var(--moon);font-size:1.15rem}
+.by-touch{display:none}
+@media (hover:none){.by-touch{display:inline}.by-mouse{display:none}}
+.people-row{--u:max(7px,min(1vw,(100svh - 385px)/37));--tall:calc(37*var(--u));position:relative;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:clamp(8px,3vh,40px)}
+.glow{position:absolute;left:0;top:0;width:52vw;height:52vw;margin:-26vw 0 0 -26vw;border-radius:50%;background:radial-gradient(circle,rgba(255,150,64,.36),rgba(230,100,30,.13) 42%,transparent 68%);mix-blend-mode:screen;pointer-events:none;z-index:0}
+.person{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
+.person button{width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.person button:focus-visible{outline:none}
+.person button:focus-visible .person-name{outline:2px solid var(--flame);outline-offset:6px}
+/* the layer number sits on the picture, not on the person: then the dark edge (4) covers all pictures and the names and quotes (5) stand above it */
+.people-row::after{content:"";position:absolute;z-index:4;left:0;right:0;top:calc(var(--tall)*.7);bottom:0;background:linear-gradient(180deg,rgba(10,23,32,0),rgba(10,23,32,.55) calc(var(--tall)*.13),var(--night) calc(var(--tall)*.29));pointer-events:none}
+.person-pic{position:relative;z-index:var(--layer);display:block;height:var(--tall);pointer-events:none}
+.person-pic img{position:absolute;bottom:0;left:50%;width:var(--w);max-width:none;transform:translateX(var(--head))}
+.alden{--w:calc(39*var(--u));--head:-64%;--layer:3}.sera{--w:calc(36*var(--u));--head:-60%;--layer:2}.varos{--w:calc(62*var(--u));--head:-56%;--layer:1}.runeforger{--w:calc(45*var(--u));--head:-62.500%;--layer:2}.alchemist{--w:calc(33*var(--u));--head:-51%;--layer:3}
+.person-name{position:relative;z-index:5;display:inline-block;margin-top:14px;font-size:clamp(1.15rem,1.750vw,1.65rem);line-height:1.15;color:var(--moon);transition:color .4s}
+.person blockquote{position:relative;z-index:5;width:min(100% - 28px,21em);min-height:8.4em;margin-top:.6em;font-size:clamp(1rem,1.180vw,1.16rem);line-height:1.45;text-align:center;text-wrap:balance}
+.has-light .cold{filter:grayscale(.75) brightness(.4) sepia(.35) hue-rotate(165deg) saturate(1.5)}
+.has-light .warm{--r:17vw;-webkit-mask-image:radial-gradient(circle var(--r) at var(--x,-999px) var(--y,0),#000 20%,rgba(0,0,0,.55) 55%,transparent);mask-image:radial-gradient(circle var(--r) at var(--x,-999px) var(--y,0),#000 20%,rgba(0,0,0,.55) 55%,transparent);transition:--r .7s cubic-bezier(.2,.7,.2,1)}
+.has-light .lit .warm{--r:62vw}
+.has-light .lit .person-name{color:var(--flame)}
+.has-light blockquote{opacity:0;transition:opacity .25s}
+.has-light .lit blockquote{opacity:1;transition:opacity .5s .12s}
+
+/* trailer and fights: they open over the page and close again */
+.films{padding:clamp(56px,10vh,120px) var(--side) clamp(40px,8vh,90px);background:linear-gradient(180deg,var(--night),var(--deep) 30%,var(--deep) 70%,var(--night))}
+.films h2{font-size:clamp(1.8rem,3vw,2.800rem);line-height:1.1;font-weight:500;margin-bottom:.7em}
+.films-row{display:grid;grid-template-columns:minmax(0,3.060fr) minmax(0,1fr);gap:16px;max-width:1500px}
+.film{position:relative;margin:0;min-width:0}
+.film-big{grid-row:span 3}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+.film-big video{height:100%}
+.film figcaption{margin-top:.5em;color:var(--moon);font-size:1rem;line-height:1.35}
+.film.can figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:44px 16px 12px;color:var(--bone);background:linear-gradient(180deg,transparent,rgba(6,16,23,.86));pointer-events:none}
+.film-big.can figcaption{padding:90px 26px 20px;font-size:1.25rem}
+.film-play{position:absolute;inset:0;z-index:1;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.film-play::before{content:"";position:absolute;left:50%;top:46%;width:var(--play,52px);height:var(--play,52px);margin:calc(var(--play,52px)/-2);border-radius:50%;background:rgba(6,16,23,.66);box-shadow:inset 0 0 0 2px var(--flame);transition:background .2s}
+.film-play::after{content:"";position:absolute;left:50%;top:46%;width:0;height:0;margin:calc(var(--play,52px)*-.19) 0 0 calc(var(--play,52px)*-.120);border-style:solid;border-width:calc(var(--play,52px)*.19) 0 calc(var(--play,52px)*.19) calc(var(--play,52px)*.32);border-color:transparent transparent transparent var(--flame);transition:border-color .2s}
+.film-big .film-play{--play:clamp(72px,8vw,112px)}
+.film:not(.film-big) .film-play::before,.film:not(.film-big) .film-play::after{left:calc(100% - 38px);top:38px}      /* in the corner, so that it covers nothing in the picture */
+@media (hover:hover){.film-play:hover::before{background:var(--flame)}.film-play:hover::after{border-left-color:#241003}}
+.show{width:min(100vw - 2*clamp(0px,5vw,72px),calc((100svh - 84px)*1.7778),1500px);max-width:none;max-height:none;margin:auto;padding:0;border:0;color:var(--bone);background:none}
+.show::backdrop{background:rgba(3,8,12,.93)}
+.show video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.show-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:0 12px}
+.show-bar button{min-height:46px;padding:0 22px;border:0;border-radius:3px;color:#241003;background:var(--flame);font:600 1.05rem/1 var(--serif);cursor:pointer}
+html:has(.show[open]){overflow:hidden}
+
+/* what the game is, in words: the story at the left, large; how it plays at the right */
+.play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);padding:clamp(24px,6vh,70px) var(--side) clamp(70px,13vh,150px)}
+.play h2{font-size:clamp(2.1rem,4.600vw,4.300rem);line-height:1.04;font-weight:500;text-wrap:balance}
+.play-lead p{max-width:33em;margin-top:1.1em;color:#dbe5ea;font-size:clamp(1.125rem,1.350vw,1.300rem);line-height:1.55}
+.play-how{padding-top:clamp(0px,.8vw,14px)}
+.play-how h3{margin:0;font-size:clamp(1.3rem,1.750vw,1.650rem);line-height:1.2;font-weight:500;color:var(--flame)}
+.play-how p{max-width:37em;margin:.35em 0 1.6em;color:#dbe5ea}
+.play-how p:last-child{margin-bottom:0}
+.maker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px clamp(32px,6vw,110px);padding:clamp(48px,8vh,90px) var(--side) clamp(40px,7vh,76px);background:var(--deep);color:var(--moon)}
+.maker h2{font-size:clamp(1.5rem,2.300vw,2.200rem);line-height:1.15;font-weight:500;color:var(--bone);text-wrap:balance}
+.maker p{max-width:40em;font-size:1.0625rem}
+.maker p+p{margin-top:1em}
+.maker a{color:var(--bone)}
+
+/* the end: the same ring, lit */
+.last{position:relative;isolation:isolate;min-height:min(100svh,62vw);display:flex;align-items:center;padding:clamp(80px,14vh,160px) var(--side);overflow:hidden}
+.last-ring{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;z-index:-2}
+.last::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--night),transparent 24%,transparent 80%,var(--deep)),linear-gradient(90deg,rgba(6,16,23,.86),rgba(6,16,23,.5) 38%,transparent 62%)}
+.last-words{max-width:35rem}
+.last .date{margin:.9em 0 .1em}
+.on{margin-bottom:1.5em;color:#dbe5ea}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;padding:26px var(--side) 34px;background:var(--deep);color:var(--moon);font-size:1rem}
+.foot a{color:inherit}.foot-links{display:flex;flex-wrap:wrap;gap:4px 24px}.fine{flex-basis:100%;font-size:.92rem;line-height:1.5}
+
+@media (max-width:900px){
+  .films-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .film-big{grid-column:1/-1;grid-row:auto}
+  .first{display:flex;flex-direction:column;align-items:center;min-height:0;padding:0 0 8px;text-align:center}
+  .first-night{height:760px}.first-lit,.first-haze{display:none}
+  .first::before{background:linear-gradient(180deg,rgba(10,23,32,.2),transparent 200px,var(--night) 740px)}
+  .first-words{display:contents}
+  .first-words h1{order:1;margin-top:26px}
+  .first-words h1 img{width:min(74vw,380px);margin:0 auto}
+  .first-alden{order:2;position:relative;right:auto;bottom:auto;height:auto;width:min(104vw,600px);margin:-6px 0 max(-26vw,-120px);transform:translateX(-7%);-webkit-mask-image:linear-gradient(#000 60%,transparent 97%);-webkit-mask-composite:source-over;mask-image:linear-gradient(#000 60%,transparent 97%);mask-composite:add}
+  .first-words p{order:3;position:relative;margin-left:var(--side);margin-right:var(--side)}
+  .line{margin-top:0;font-size:1.9rem}
+  .hook{max-width:21em}
+  .first .acts{width:min(340px,100vw - 2*var(--side));max-width:none}
+  .first .duel{order:4;padding:44px 0 0}
+  .last{display:block;min-height:0;padding-top:min(104vw,760px)}
+  .last-ring{height:min(128vw,900px);object-position:50% 100%}
+  .last::before{background:linear-gradient(180deg,var(--night),transparent 90px,transparent min(84vw,600px),var(--night) min(127vw,890px))}
+}
+@media (max-width:760px){
+  .play,.maker{display:block}.play-how{margin-top:44px}.maker h2{margin-bottom:.7em}
+  .film-big video{height:auto}.films-row{display:block}.film{margin-bottom:14px}.film-big{margin:0 calc(var(--side)*-1) 14px}
+  .people-ring{height:150vw;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+  .people::before{background:linear-gradient(180deg,var(--night),rgba(10,23,32,.2) 120px,rgba(10,23,32,.4) 100vw,var(--night) 150vw)}
+  .people-row{display:block;margin-top:34px;padding-bottom:40px}
+  .people-row::after{display:none}
+  .person{margin-top:9vw}
+  .alden{--w:104vw;--tall:94vw;margin-top:0}.sera{--w:108vw;--tall:86vw}.varos{--w:182vw;--tall:105vw}.runeforger{--w:130vw;--tall:83vw}.alchemist{--w:94vw;--tall:97vw}
+  .person-pic{-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%);width:100vw}
+  .person-name{margin-top:4px;font-size:1.7rem}
+  .person blockquote{min-height:0;font-size:1.12rem;margin-top:.4em}
+  .has-light blockquote{opacity:.45}
+  .has-light .warm{--r:52vw}.has-light .lit .warm{--r:210vw}
+  .glow{width:150vw;height:150vw;margin:-75vw 0 0 -75vw}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.has-light .warm,.person-name,.has-light blockquote,.has-light .lit blockquote,.stay{transition:none}}
