@@ -7,7 +7,7 @@
 .hunters{display:flex;height:clamp(420px,74vh,780px);list-style:none;margin:0;padding:0}
 .hunter{position:relative;flex:1 1 0;min-width:0;overflow:hidden;isolation:isolate}
 .hunter button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:var(--deep);color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hunter img,.hunter video{position:absolute;top:0;left:50%;height:100%;width:auto;min-width:100%;max-width:none;aspect-ratio:16/9;object-fit:cover;transform:translateX(-50%)}
+.hunter img,.hunter video{position:absolute;top:0;left:50%;height:100%;width:auto;min-width:100%;max-width:none;aspect-ratio:16/9;object-fit:cover;object-position:50% 0;transform:translateX(-50%)}
 .hunter video{opacity:0;transition:opacity .3s}.hunter video.on{opacity:1}
 .hunter button::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,23,32,.96),rgba(10,23,32,.5) 22%,transparent 46%),linear-gradient(var(--night),transparent 14%),linear-gradient(90deg,var(--night),transparent 16%,transparent 84%,var(--night))}
 .hunter-words{position:absolute;z-index:2;left:clamp(18px,2.600vw,44px);right:clamp(14px,2vw,34px);bottom:clamp(20px,3.500vh,40px);display:block}

@@ -39,6 +39,10 @@ h1,h2,p,ul,blockquote{margin:0;padding:0}
 .first .b{padding:0 14px}.first .b-lock{font-size:clamp(.95rem,1.350vw,1.1rem)}
 .first .duel{grid-column:3;max-width:none;width:100%;margin:0;padding:26px 0 0}
 @media (min-width:641px){.first .duel-box{width:100%}}
+/* the address flickerwake.com/#fight: the challenge. Everywhere else its headline is only read aloud, as the old one was. */
+.dare{margin:0;font-size:clamp(1.5rem,2.5vw,2.3rem);line-height:1.12;text-align:center;text-wrap:balance;color:var(--gold,#f6c46e);text-shadow:0 2px 6px #000,0 0 22px rgba(0,0,0,.8)}
+.duel:not(:target) .dare{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:901px) and (min-height:521px){.first:has(.duel:target){--duel:min(50vw,calc((100svh - 225px)*1.243),860px);grid-template-columns:minmax(290px,23vw) 1fr minmax(0,var(--duel))}.duel:target .dare{margin-bottom:10px}}
 .first .duel-guide{text-shadow:0 1px 3px var(--night),0 0 10px var(--night)}
 @media (min-width:901px) and (min-height:521px){.first .duel-guide{position:relative;isolation:isolate}.first .duel-guide::before{content:"";position:absolute;z-index:-1;inset:0 -64px -44px;pointer-events:none;background:rgba(8,17,24,.8);-webkit-mask-image:linear-gradient(90deg,transparent,#000 84px,#000 calc(100% - 84px),transparent),linear-gradient(#000 45%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 84px,#000 calc(100% - 84px),transparent),linear-gradient(#000 45%,transparent);mask-composite:intersect}}      /* dark ground under the two steps, soft at the sides and below, no edge of a box */
 
@@ -138,7 +142,7 @@ html:has(.show[open]){overflow:hidden}
 .maker h2{font-size:clamp(1.5rem,2.300vw,2.200rem);line-height:1.15;font-weight:500;color:var(--bone);text-wrap:balance}
 .maker p{max-width:40em;font-size:1.0625rem}
 .maker p+p{margin-top:1em}
-.maker a{color:var(--bone)}
+.maker a{color:var(--bone);overflow-wrap:anywhere}
 
 /* the end: the same ring, lit */
 .last{position:relative;isolation:isolate;min-height:min(100svh,62vw);display:flex;align-items:center;padding:clamp(80px,14vh,160px) var(--side);overflow:hidden;overflow:clip}
@@ -188,11 +192,35 @@ html:has(.show[open]){overflow:hidden}
   .first .acts .b-lock{order:5;margin:18px 0 6px}
   .first .duel{padding-top:10px}
 }
+/* the challenge on a phone: its headline stands beside the small Wishlist button, which stays on the screen */
+@media (max-width:900px) and (min-height:521px),(max-width:640px) and (max-height:520px) and (orientation:portrait){.duel:target .dare{min-height:42px;display:flex;align-items:center;text-align:left;padding:14px 132px 8px var(--side);font-size:min(1.45rem,6.4vw)}.first .duel:target{padding-top:0}}
+@media (max-width:640px) and (min-height:521px) and (max-height:780px){.duel:target .duel-box{--w:min(112vw,max(300px,calc((100svh - 138px - 12.5rem)*1.243)));width:var(--w);margin-left:calc((100% - var(--w))/2);aspect-ratio:1100/885}}
+@media (max-width:389px) and (min-height:601px) and (max-height:780px){.duel:target .duel-box{--w:min(112vw,max(300px,calc((100svh - 164px - 12.5rem)*1.243)))}}      /* narrower than 390 the steps take a line more */
+@media (max-width:640px) and (min-height:521px) and (max-height:600px){.duel:target .duel-box{--w:min(112vw,max(248px,calc((100svh - 158px - 12.5rem)*1.243)))}.duel:target .duel-guide{font-size:.9rem}.duel:target .dare{padding:10px 132px 4px var(--side)}}
+/* the card after the fight on small pictures: its two buttons stand beside each other (up to 430 px); on the smallest ones (up to 395 px) it is wider than the picture and lies on it like a plate, and "Your HP" makes room */
+.first .duel-end-p{text-wrap:balance}
+@media (max-width:640px) and (min-height:521px) and (max-height:780px),(max-width:640px) and (max-height:520px) and (orientation:portrait){
+  @container (max-width:430px){.duel:target .duel-end{padding:8px}.duel:target .duel-end-b{gap:8px}.duel:target .duel-end-b .btn{padding:0 9px;font-size:.95rem}}
+  @container (max-width:395px){.duel:target .duel-end{left:50%;right:auto;top:20%;bottom:auto;z-index:3;width:min(100vw - 24px,380px);min-height:65.6%;box-sizing:border-box;transform:translateX(-50%);gap:4px;padding:8px 12px 10px;background:rgba(12,8,10,.95);border-radius:6px;box-shadow:0 0 0 1px rgba(214,150,80,.45),0 8px 24px rgba(0,0,0,.6)}.duel:target .duel-end-p{line-height:1.36}.duel:target .duel-end-b{margin-top:5px}.duel:target .duel-hp-you:has(~.duel-end:not([hidden])){display:none}}
+}
+@media (max-width:640px) and (orientation:portrait){@container (max-width:20rem){.duel:target .duel-end{left:50%;right:auto;top:20%;bottom:auto;z-index:3;width:min(100vw - 24px,380px);min-height:65.6%;box-sizing:border-box;transform:translateX(-50%);gap:4px;padding:8px 12px 10px;background:rgba(12,8,10,.95);border-radius:6px;box-shadow:0 0 0 1px rgba(214,150,80,.45),0 8px 24px rgba(0,0,0,.6)}.duel:target .duel-end-p{line-height:1.36}.duel:target .duel-end-b{margin-top:5px}.duel:target .duel-hp-you:has(~.duel-end:not([hidden])){display:none}}}      /* and with much larger letters on every phone */
+@media (max-width:640px){.stay{font-size:min(1rem,6vw)}}
+/* on phones the small Wishlist button stands at the upper right of the screen, so the sound button of the fight goes to the left; below "Play animation" while that is there */
+@media (max-width:900px) and (min-height:521px),(max-width:640px) and (max-height:520px) and (orientation:portrait){.duel .sound{right:auto;left:6px}.duel-box:has(.motion:not([hidden])) .sound{top:56px}}
+/* a very short upright phone (up to 540 px high): smaller picture, the three buttons right under it, the two steps below the buttons */
+@media (max-width:640px) and (max-height:540px) and (orientation:portrait){
+  .duel:target .dare{padding:10px 132px 4px var(--side)}
+  .duel:target .duel-box{--w:min(112vw,max(248px,calc((100svh - 108px - 11.5rem)*1.243)));width:var(--w);margin-left:calc((100% - var(--w))/2);aspect-ratio:1100/885}
+  .duel:target .duel-moves{top:calc(100% + 8px)}
+  .duel:target .duel-how{padding-top:calc(92px + 1.5rem);margin-bottom:0}
+}
 /* a phone held sideways: the fight as high as the window */
 @container (max-width:460px){.duel-box:has(.duel-end:not([hidden])) .sound{visibility:hidden}}      /* small box: the headline of the end card needs the corner of the sound button */
 @media (min-width:540px) and (max-height:520px) and (orientation:landscape){
   .first .duel{--high:calc((100svh - 14px)*1.243);display:grid;grid-template-columns:min(var(--high),100% - 200px) minmax(0,330px);column-gap:clamp(12px,2vw,24px);justify-content:center;align-items:center;padding:24px 12px 0;box-sizing:border-box}
-  .first .duel>.sr,.first .duel>#combat{position:absolute;align-self:start}      /* start: without it the old address #combat lands in the middle of the fight */
+  .first .duel>#combat{position:absolute;align-self:start}      /* start: without it the old address #combat lands in the middle of the fight */
+  .first .duel:target{scroll-margin-top:-12px}      /* so that "Your HP" at the lower edge is whole */
+  .first .duel:target>.duel-box{grid-column:1;grid-row:1}.first .duel:target>.duel-guide,.first .duel:target>.dare{grid-column:2;grid-row:1}.first .duel:target>.dare{align-self:start;margin:2px 108px 0 0;text-align:left;font-size:min(1.12rem,5.4svh)}
   .first .duel-box{width:100%;margin:0;align-self:start}
   .first .duel-guide{padding:0}
   .duel-call{font-size:min(1.15rem,4.4svh)}
@@ -203,6 +231,7 @@ html:has(.show[open]){overflow:hidden}
   .duel-next{padding:.2em .5em .28em;font-size:min(.8rem,3.9svh);line-height:1.14;right:calc(100% + 5px);top:-4px}.duel-next em{display:block}
   .first .duel-end:not([hidden])~.duel-moves{visibility:hidden}.first .duel-end-b{flex-wrap:nowrap;gap:8px}.first .duel-end-b .btn{padding:0 10px;font-size:.95rem;white-space:nowrap}
 }
+@media (max-width:700px) and (max-height:520px) and (orientation:landscape){.first .duel:target>.dare{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}      /* no room beside the button there; "Practice against the Ash Wolf" stands right below it */
 /* the smallest phones, sideways: under the bar there is no room left above the buttons, so the call stands over the bar */
 @media (min-width:540px) and (max-height:350px) and (orientation:landscape){.duel-call{top:auto;bottom:39%}}
 /* a tablet: no room beside the person, so the longer story stands below the words, across the page */

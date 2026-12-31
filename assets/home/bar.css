@@ -39,7 +39,7 @@
 @media (hover:hover){.sound:hover{background:rgba(13,10,12,.85)}}
 
 .duel-top{position:absolute;left:15%;right:15%;top:0;height:18%}
-.duel-name{position:absolute;left:0;right:0;top:27%;margin:0;font-size:clamp(1rem,3cqi,1.6rem);font-weight:600;line-height:1.1;color:var(--gold);letter-spacing:.04em;text-shadow:0 1px 3px #000}
+.duel-name{position:absolute;left:0;right:0;top:27%;margin:0;font-size:min(clamp(1rem,3cqi,1.6rem),5cqi);font-weight:600;line-height:1.1;color:var(--gold);letter-spacing:.04em;text-shadow:0 1px 3px #000}
 .duel-hp{position:absolute;height:3.1%;min-height:max(14px,1.2em);line-height:1.2;background:#120709;border:1px solid rgba(0,0,0,.75);border-radius:5px;overflow:hidden;font-size:min(clamp(.72rem,1.75cqi,.95rem),3.3cqi)}
 .duel-hp-wolf{left:3%;right:3%;top:73%;height:17%}
 .duel-hp-you{left:20%;right:20%;bottom:2.1%}
@@ -90,7 +90,7 @@
 .duel-steps{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px clamp(14px,2.2vw,30px);margin:6px 0 0;padding:0;text-align:left}
 .duel-steps li{counter-increment:step;display:flex;gap:10px;align-items:flex-start;font-size:1.06rem;line-height:1.32;text-wrap:pretty;transition:opacity .2s,color .2s}
 .duel-steps li::before{content:counter(step);flex:none;display:grid;place-items:center;box-sizing:border-box;width:1.72em;height:1.72em;margin-top:.02em;border:1.5px solid var(--ember);border-radius:50%;font-weight:600;line-height:1;color:var(--ember-hi);transition:background .2s,color .2s,box-shadow .2s}
-.duel-box[data-state=bar]~.duel-guide li:first-child,.duel-box[data-state=busy]~.duel-guide li,.duel-box[data-state=over]~.duel-guide li{opacity:.5}
+.duel-box[data-state=bar]~.duel-guide li:first-child,.duel-box[data-state=busy]~.duel-guide li,.duel-box[data-state=over]~.duel-guide li,.duel-box[data-state=over]~.duel-guide .duel-tip{opacity:.5}
 .duel-box[data-state=bar]~.duel-guide li:last-child{color:var(--focus)}
 .duel-box[data-state=bar]~.duel-guide li:last-child::before{color:#241003;background:var(--ember-hi);box-shadow:0 0 16px rgba(255,160,70,.75)}
 .duel-say{min-height:1.5em;max-width:34em;margin:8px auto 0!important;font-size:1.06rem;line-height:1.5}

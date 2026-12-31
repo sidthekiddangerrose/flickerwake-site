@@ -60,3 +60,4 @@
 /* with the ring the color comes back to the whole page: the land and its people */
 .has-road .land-cold,.has-light .cold{transition:filter 1.6s}.lit-world .has-road .land-cold{filter:brightness(.86)}.lit-world .has-light .cold{filter:brightness(.82)}.lit-world .mist li{color:var(--bone);filter:none}
 @media (prefers-reduced-motion:reduce){.has-road .land-cold,.has-light .cold,.rite-runes,.laid,.rite>video,.last h2,.last .b-fire,.relic span,.rite-ask{transition:none}.relic span:first-child::after{animation:none!important}}
+@media (min-width:1231px){.last .rite-hint{max-width:min(24em,33vw)}}

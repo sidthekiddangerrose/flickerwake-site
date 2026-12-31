@@ -2,7 +2,7 @@
 (function () {
   "use strict"; var HERE = document.currentScript.src.replace(/[^\/]*$/, "");      /* pictures and films lie beside this script */
   var land = document.querySelector("[data-road]"); if (!land) return;
-  var road = land.closest(".road"), ground = land.querySelector(".ground"), stops = Array.prototype.slice.call(land.querySelectorAll(".stop")), calm = window.matchMedia("(prefers-reduced-motion: reduce)"), M = window.FWMotion, move = M.button(), mouse = window.matchMedia("(hover:hover) and (pointer:fine)"), now = null, aim = null, raf = 0, at = -1, back = 0, gone = 0, since = 0, left = 0, held = false, touch = false, px = 0, py = 0, lit = -1;      /* at = the open place; left = when "To the map" was pressed; held = the mouse is over the map, px and py = where it stands in the window; touch = the last press was a finger; lit = the place whose name is lit */
+  var road = land.closest(".road"), ground = land.querySelector(".ground"), stops = Array.prototype.slice.call(land.querySelectorAll(".stop")), calm = window.matchMedia("(prefers-reduced-motion: reduce)"), M = window.FWMotion, move = M.button(), mouse = window.matchMedia("(hover:hover) and (pointer:fine)"), now = null, aim = null, raf = 0, at = -1, back = 0, gone = 0, since = 0, wide = 0, left = 0, held = false, touch = false, px = 0, py = 0, lit = -1;      /* at = the open place; left = when "To the map" was pressed; held = the mouse is over the map, px and py = where it stands in the window; touch = the last press was a finger; lit = the place whose name is lit */
   road.classList.add("has-road"); road.querySelector(".road-hint").hidden = false;
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   var marks = stops.map(function (s, i) { var b = make("button", "mark"); b.type = "button"; b.appendChild(make("span", "", s.querySelector("h3").textContent)); s.appendChild(b); return b; });
@@ -27,9 +27,9 @@
   M.onChange(roll);
   film.addEventListener("playing", function () { film.classList.add("on"); });
   function from(i) { var s = spot(i); place.style.setProperty("--x", s.x.toFixed(0) + "px"); place.style.setProperty("--y", s.y.toFixed(0) + "px"); }
-  function open(i) { if (at >= 0) return; clearTimeout(gone); since = Date.now(); road.classList.remove("holds"); from(i); fill(i); place.inert = false; void place.offsetWidth; place.classList.add("open"); road.classList.add("inside"); next.hidden ? shut.focus({ preventScroll: true }) : next.focus({ preventScroll: true }); var L = land.getBoundingClientRect(); if (L.bottom > innerHeight || L.top < 0) window.scrollBy({ top: L.height > innerHeight ? L.bottom - innerHeight : L.top < 0 ? L.top : L.bottom - innerHeight, behavior: calm.matches ? "auto" : "smooth" }); }
+  function open(i) { if (at >= 0) return; clearTimeout(gone); since = Date.now(); road.classList.remove("holds"); from(i); fill(i); place.inert = false; void place.offsetWidth; wide = Date.now(); place.classList.add("open"); road.classList.add("inside"); next.hidden ? shut.focus({ preventScroll: true }) : next.focus({ preventScroll: true }); var L = land.getBoundingClientRect(); if (L.bottom > innerHeight || L.top < 0) window.scrollBy({ top: L.height > innerHeight ? L.bottom - innerHeight : L.top < 0 ? L.top : L.bottom - innerHeight, behavior: calm.matches ? "auto" : "smooth" }); }
   /* along the road: the frame closes to the next point and opens again there */
-  function go(d) { var i = at + d; if (i < 0 || i >= stops.length) return; clearTimeout(back); from(i); place.classList.remove("open"); light(spot(i)); show(i); back = setTimeout(function () { fill(i); place.classList.add("open"); (d > 0 && !next.hidden ? next : prev.hidden ? next : prev).focus({ preventScroll: true }); }, calm.matches ? 0 : 560); }
+  function go(d) { var i = at + d; if (i < 0 || i >= stops.length) return; clearTimeout(back); from(i); place.classList.remove("open"); light(spot(i)); show(i); back = setTimeout(function () { fill(i); wide = Date.now(); place.classList.add("open"); (d > 0 && !next.hidden ? next : prev.hidden ? next : prev).focus({ preventScroll: true }); }, calm.matches ? 0 : 560); }
   function close() { if (at < 0) return; clearTimeout(back); var i = at; from(i); place.classList.remove("open"); place.inert = true; at = -1; show(i); marks[i].focus({ preventScroll: true }); gone = setTimeout(function () { road.classList.remove("inside"); if (held) track(px, py); }, calm.matches ? 0 : 560);      /* the torch comes back into the hand only when the picture has closed */ setTimeout(function () { if (at < 0) { film.pause(); film.removeAttribute("src"); film.load(); } }, 600); }
   next.addEventListener("click", function () { go(1); }); prev.addEventListener("click", function () { go(-1); }); shut.addEventListener("click", function () { left = Date.now(); close(); });
   /* Escape closes the open place, also after a press into its picture has taken the focus away; only a film on top or a focus somewhere else on the page comes first */
@@ -37,8 +37,14 @@
 
   /* every press on the map comes here once: keys and scripts mean the place they name, a finger the name closest to it, the mouse what is lit. Presses inside an open place are none of the map's business */
   land.addEventListener("pointerdown", function (e) { touch = e.pointerType === "touch"; if (!touch && mouse.matches) track(e.clientX, e.clientY); }, true);
+  /* while the window of a place is still growing, some browsers give a press to the map behind it although the button is on the screen already: hand it on to the button that lies there */
+  function early(e) {
+    var t = Date.now(); if (!e.detail || !place.classList.contains("open") || t - wide < 200 || e.detail > 1 && t - since < 450) return;
+    [prev, next, move, shut].some(function (b) { var q = b.getBoundingClientRect(); if (b.hidden || !q.width || e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom) return false; b.focus({ preventScroll: true }); b.click(); return true; });
+  }
   land.addEventListener("click", function (e) {
-    if (at >= 0 || e.target.closest(".place")) return; var m = e.target.closest(".mark"), i = m ? marks.indexOf(m) : -1, shutting = road.classList.contains("inside");
+    if (e.target.closest(".place")) return;
+    if (at >= 0) { early(e); return; } var m = e.target.closest(".mark"), i = m ? marks.indexOf(m) : -1, shutting = road.classList.contains("inside");
     if (e.detail) { if (shutting && (i < 0 || e.detail > 1 || Date.now() - left < 450)) return;      /* the second of two quick presses on "To the map" falls on a name behind it */
       if (touch || !mouse.matches) { if (i >= 0) i = meant(i, e.clientX, e.clientY); } else i = held && !shutting ? lit : pick(e.clientX, e.clientY); } if (i >= 0) open(i);
   });
