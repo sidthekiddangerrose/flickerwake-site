@@ -53,7 +53,7 @@ window.FWHits = function (o) {      /* o: canvas owner's wake(), calm (media que
     if (kind === "strong") { sparks(34, 0, y, FIRE, 0.4, 1.6, dir, 0.7, q.land); dust(3, 0, 0.5, 0.3, 0.8, q.land, 0.3); shove(10, q.land); }
     if (kind === "perfect") { sword(side); sparks(46, 0, y, FIRE, 0.5, 2.1, null, 0, q.land); sparks(26, 0, y, FIRE, 0.1, 0.45, -1.57, 0.8, q.land + 60, true); dust(5, 0, 0.5, 0.4, 1, q.land, 0.34); lane(1); shove(16, q.land); }
     if (kind === "strong") lane(0.42);
-    if (boosted && kind !== "weak") { add(q.land - 20, 460, function (g, k, age, W, H) { g.globalCompositeOperation = "lighter"; g.globalAlpha = (1 - k) * 0.9; for (var i = 0; i < 3; i++) curl(g, i % 2, W * x, H * y, H * (0.12 + 0.34 * out3(k)), i * 2.09 + k * 1.6, H * 0.3); }); sparks(16, 0, y, BLUE, 0.4, 1.4, null, 0, q.land); }
+    if (boosted === "guard" && kind !== "weak") sparks(16, 0, y, FIRE, 0.4, 1.4, null, 0, q.land); else if (boosted && kind !== "weak") { add(q.land - 20, 460, function (g, k, age, W, H) { g.globalCompositeOperation = "lighter"; g.globalAlpha = (1 - k) * 0.9; for (var i = 0; i < 3; i++) curl(g, i % 2, W * x, H * y, H * (0.12 + 0.34 * out3(k)), i * 2.09 + k * 1.6, H * 0.3); }); sparks(16, 0, y, BLUE, 0.4, 1.4, null, 0, q.land); }
     return q.land;
   }
   function sword(side) {      /* it comes from below, point first, away from the viewer, stands in the blow for a breath and is gone */

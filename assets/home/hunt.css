@@ -22,7 +22,7 @@
   .has-hunt .hunter-sign{opacity:0;white-space:normal;width:min(24em,38vw);transition:opacity .2s}.has-hunt .hunter.on .hunter-sign{opacity:1;transition:opacity .4s .25s}.has-hunt .hunter.on .hunter-name{color:var(--flame)}
   .hunter:first-child .hunter-words{left:var(--side)}
 }
-.hunts.holds .hunter button{cursor:none}.hunters>.torch{position:absolute;z-index:8;list-style:none}.hunters{position:relative}
+.hunts.holds .hunters,.hunts.holds .hunter button{cursor:none}.hunters>.torch{position:absolute;z-index:8;list-style:none}.hunters{position:relative}
 @media (max-width:760px){
   .hunters{display:block;height:auto}.hunter{height:78vw;margin-bottom:2px}.hunter-words{left:var(--side);right:var(--side);bottom:16px}.hunter-name{font-size:1.7rem;color:var(--flame)}.hunter-sign{font-size:1.12rem;min-height:0}
   .hunter button::after{background:linear-gradient(0deg,var(--night) 3%,rgba(10,23,32,.6) 24%,transparent 48%),linear-gradient(var(--night),transparent 12%)}

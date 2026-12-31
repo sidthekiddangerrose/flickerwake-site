@@ -7,7 +7,7 @@ body{margin:0;background:var(--night);color:var(--bone);font:400 1.125rem/1.6 va
 img{display:block;max-width:100%;height:auto}
 h1,h2,p,ul,blockquote{margin:0;padding:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.skip{position:fixed;left:12px;top:-80px;z-index:20;padding:12px 18px;background:var(--bone);color:#201409}
+.skip{position:fixed;left:12px;top:-6em;z-index:20;padding:12px 18px;background:var(--bone);color:#201409}
 .skip:focus{top:12px}
 :focus-visible{outline:2px solid var(--flame);outline-offset:4px}
 
@@ -39,7 +39,8 @@ h1,h2,p,ul,blockquote{margin:0;padding:0}
 .first .b{padding:0 14px}.first .b-lock{font-size:clamp(.95rem,1.350vw,1.1rem)}
 .first .duel{grid-column:3;max-width:none;width:100%;margin:0;padding:26px 0 0}
 @media (min-width:641px){.first .duel-box{width:100%}}
-.first .duel-say{min-height:3em;margin-top:12px;text-shadow:0 1px 8px var(--night)}
+.first .duel-guide{text-shadow:0 1px 3px var(--night),0 0 10px var(--night)}
+@media (min-width:901px) and (min-height:521px){.first .duel-guide{position:relative;isolation:isolate}.first .duel-guide::before{content:"";position:absolute;z-index:-1;inset:0 -64px -44px;pointer-events:none;background:rgba(8,17,24,.8);-webkit-mask-image:linear-gradient(90deg,transparent,#000 84px,#000 calc(100% - 84px),transparent),linear-gradient(#000 45%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 84px,#000 calc(100% - 84px),transparent),linear-gradient(#000 45%,transparent);mask-composite:intersect}}      /* dark ground under the two steps, soft at the sides and below, no edge of a box */
 
 /* the people: cold until the light reaches them */
 .people{position:relative;isolation:isolate;overflow:hidden;overflow:clip;padding-top:clamp(44px,6vh,90px);background:var(--night)}
@@ -90,7 +91,7 @@ h1,h2,p,ul,blockquote{margin:0;padding:0}
 .torch{position:absolute;left:-29px;top:-75px;transform-origin:29px 75px;z-index:7;width:56px;height:199px;background:url(p/torch.webp) 0 0/1400% 100% no-repeat;opacity:0;pointer-events:none;animation:torch 1s steps(14) infinite;transition:opacity .15s}
 .holds .torch{opacity:1}.telling .torch{opacity:0;transition:none}
 @keyframes torch{to{background-position:107.692% 0}}
-.holds:not(:has(.telling)),.holds .people-row:not(.telling) .face{cursor:none}
+.people.holds:not(:has(.telling)),.people.holds .people-row:not(.telling) .face{cursor:none}
 .has-light .glow{animation:glow 2.900s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:1}22%{opacity:.88}41%{opacity:.98}63%{opacity:.84}80%{opacity:.95}}
 .has-light .cold{filter:grayscale(.75) brightness(.4) sepia(.35) hue-rotate(165deg) saturate(1.5)}
@@ -165,6 +166,7 @@ html:has(.show[open]){overflow:hidden}
   .hook{max-width:21em}
   .first .acts{width:min(340px,100vw - 2*var(--side));max-width:none}
   .first .duel{order:4;padding:44px 0 0}
+  .first .duel-guide{padding:0 20px;box-sizing:border-box}
   .last{display:block;min-height:0;padding-top:min(104vw,760px)}
   .last-ring{height:min(128vw,900px);object-position:50% 100%}
   .last::before{background:linear-gradient(180deg,var(--night),transparent 90px,transparent min(84vw,600px),var(--night) min(127vw,890px))}
@@ -188,7 +190,21 @@ html:has(.show[open]){overflow:hidden}
 }
 /* a phone held sideways: the fight as high as the window */
 @container (max-width:460px){.duel-box:has(.duel-end:not([hidden])) .sound{visibility:hidden}}      /* small box: the headline of the end card needs the corner of the sound button */
-@media (min-width:540px) and (max-height:520px) and (orientation:landscape){.first .duel{position:relative;padding-top:24px}.first .duel:has(.duel-box.fresh[data-state=ready]){padding-bottom:calc(3.18rem + 12px)}.first .duel-box.fresh[data-state=ready]~.duel-say{position:absolute;z-index:3;left:calc(50% - 27px);top:calc(24px + (100svh - 14px)*.2);transform:translateX(-50%);width:min(60%,calc((100svh - 14px)*.86 - 54px));min-height:0;margin:0;padding:.35em .55em;font-size:.9rem;line-height:1.4;text-align:center;background:rgba(6,16,23,.82);border-radius:3px;pointer-events:none}.first .duel-box{width:min(100%,calc((100svh - 14px)*1.243))}.first .duel-end:not([hidden])~.duel-moves{visibility:hidden}.first .duel-end-b{flex-wrap:nowrap;gap:8px}.first .duel-end-b .btn{padding:0 10px;font-size:.95rem;white-space:nowrap}}
+@media (min-width:540px) and (max-height:520px) and (orientation:landscape){
+  .first .duel{--high:calc((100svh - 14px)*1.243);display:grid;grid-template-columns:min(var(--high),100% - 200px) minmax(0,330px);column-gap:clamp(12px,2vw,24px);justify-content:center;align-items:center;padding:24px 12px 0;box-sizing:border-box}
+  .first .duel>.sr,.first .duel>#combat{position:absolute;align-self:start}      /* start: without it the old address #combat lands in the middle of the fight */
+  .first .duel-box{width:100%;margin:0;align-self:start}
+  .first .duel-guide{padding:0}
+  .duel-call{font-size:min(1.15rem,4.4svh)}
+  .duel-how{padding-top:0}.duel-guide{align-self:start;width:auto;margin:calc(37px + 1.3rem) 0 0;text-align:left}.duel-tag{font-size:min(.95rem,5svh)}      /* the small Wishlist button stands in the corner above */
+  .duel-steps{grid-template-columns:minmax(0,1fr);gap:7px;margin-top:6px}.duel-steps li{font-size:min(1rem,5.2svh);line-height:1.28;gap:8px}
+  .duel-moves button{width:clamp(44px,9.8cqi,88px);font-size:min(.86rem,4.1svh)}
+  .first .duel-say{min-height:2.7em;font-size:.95rem;line-height:1.35;margin-top:10px!important}.duel-tip{margin-top:7px!important;font-size:min(.95rem,5svh)}
+  .duel-next{padding:.2em .5em .28em;font-size:min(.8rem,3.9svh);line-height:1.14;right:calc(100% + 5px);top:-4px}.duel-next em{display:block}
+  .first .duel-end:not([hidden])~.duel-moves{visibility:hidden}.first .duel-end-b{flex-wrap:nowrap;gap:8px}.first .duel-end-b .btn{padding:0 10px;font-size:.95rem;white-space:nowrap}
+}
+/* the smallest phones, sideways: under the bar there is no room left above the buttons, so the call stands over the bar */
+@media (min-width:540px) and (max-height:350px) and (orientation:landscape){.duel-call{top:auto;bottom:39%}}
 /* a tablet: no room beside the person, so the longer story stands below the words, across the page */
 @media (min-width:761px) and (max-width:1100px){
   .long,.runeforger .long,.alchemist .long,.varos .long{position:static;align-self:flex-start;width:500%;padding:22px var(--side) 0}.long::before{display:none}.long p{max-width:42em;margin:0 auto;font-size:1.15rem}.shut{display:block;margin:1em auto 0}

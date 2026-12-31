@@ -15,12 +15,12 @@
 .has-road .stop>h3,.has-road .stop>p{display:none}
 .mark{position:absolute;z-index:2;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;min-height:44px;padding:10px 12px;border:0;background:none;color:var(--moon);font:500 clamp(1rem,1.250vw,1.250rem)/1.2 var(--serif);text-shadow:0 0 6px #02080c,0 0 14px #02080c,0 1px 2px #000;white-space:nowrap;cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
 .mark::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--moon);box-shadow:0 0 0 4px rgba(6,16,23,.7),0 0 14px 5px rgba(120,170,200,.35);transition:background .3s,box-shadow .3s}
-.mark.near,.mark:focus-visible{color:var(--flame)}
-.mark.near::before,.mark:focus-visible::before,.mark.been::before{background:var(--flame);box-shadow:0 0 0 4px rgba(6,16,23,.7),0 0 22px 9px rgba(255,150,60,.55)}
+.mark.near{color:var(--flame)}      /* one name is lit at a time; the keyboard lights the name it stands on and has its frame */
+.mark.near::before,.mark.been::before{background:var(--flame);box-shadow:0 0 0 4px rgba(6,16,23,.7),0 0 22px 9px rgba(255,150,60,.55)}
 .mist li{position:absolute;z-index:1;left:var(--x);top:var(--y);transform:translate(-50%,-50%);color:rgba(169,196,210,.6);font-size:clamp(.95rem,1.100vw,1.100rem);letter-spacing:.02em;filter:blur(.7px);white-space:nowrap;pointer-events:none}
 body:not(:has(.has-road)) .land{aspect-ratio:auto;padding:24px var(--side)}body:not(:has(.has-road)) .ground,body:not(:has(.has-road)) .ground>img{position:static;height:auto}body:not(:has(.has-road)) .land-warm{display:none}body:not(:has(.has-road)) .mist{display:none}
 /* the place itself: fills the map, opened from the point on the road */
-.place{position:absolute;inset:0;z-index:5;overflow:hidden;background:var(--deep);clip-path:circle(0 at var(--x) var(--y));visibility:hidden;transition:clip-path .55s cubic-bezier(.5,0,.8,.4),visibility 0s .55s}
+.place{position:absolute;inset:0;z-index:5;cursor:default;overflow:hidden;background:var(--deep);clip-path:circle(0 at var(--x) var(--y));visibility:hidden;transition:clip-path .55s cubic-bezier(.5,0,.8,.4),visibility 0s .55s}
 .place.open{clip-path:circle(125% at var(--x) var(--y));visibility:visible;transition:clip-path .95s cubic-bezier(.2,.6,.2,1),visibility 0s}
 .place img,.place video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .place video{opacity:0;transition:opacity .4s}.place video.on{opacity:1}
@@ -31,7 +31,7 @@ body:not(:has(.has-road)) .land{aspect-ratio:auto;padding:24px var(--side)}body:
 .place-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .place-acts button{min-height:48px;padding:0 20px;border:0;border-radius:3px;font:600 1.0625rem/1.2 var(--serif);color:var(--bone);background:rgba(6,16,23,.75);box-shadow:inset 0 0 0 1px rgba(255,180,92,.55);cursor:pointer}
 @media (hover:hover){.place-acts button:hover{color:#241003;background:var(--flame)}}
-.road .torch{z-index:6}.road.holds:not(.inside) .land,.road.holds:not(.inside) .mark{cursor:none}.road.holds.inside .torch{opacity:0;transition:none}
+.place-acts button{cursor:pointer}.road .torch{z-index:6}.road.holds:not(.inside) .land,.road.holds:not(.inside) .mark{cursor:none}.road.holds.inside .torch{opacity:0;transition:none}
 @media (max-width:760px){
   .land{aspect-ratio:1/1.12}.ground{inset:auto;left:-15vw;top:3vw;width:185vw;height:103vw}.at-vault{--x:54%}.mist .at-stone{--x:50.5%;--y:41.6%}.mist .at-mire,.mist .at-fringe{display:none}.at-gloam .mark,.at-hunters .mark{align-items:flex-start;transform:translate(-19px,-50%)}
   .place-words{display:block}.place-acts{justify-content:flex-start;flex-wrap:nowrap;gap:8px;margin-top:18px}.place-acts button{padding:0 13px;font-size:1rem;white-space:nowrap}

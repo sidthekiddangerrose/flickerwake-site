@@ -7,7 +7,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:70p
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--sans);overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--ember-hi);text-underline-offset:3px}
+a{color:var(--ember-hi);text-underline-offset:3px;overflow-wrap:anywhere}
 a:hover{color:#ffd1a3}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .6em}

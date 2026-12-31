@@ -17,7 +17,8 @@
 .duel-bar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .duel-hurt{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(110,14,8,.78));transition:opacity .5s ease}
 .duel-hurt.on{opacity:var(--deep,1);transition-duration:.16s}
-.duel-call{position:absolute;left:0;right:0;top:72%;margin:0;font-size:clamp(1.15rem,3.5cqi,1.9rem);font-weight:600;line-height:1.15;color:var(--gold);text-shadow:0 1px 2px #000,0 0 14px rgba(0,0,0,.85);opacity:0;transition:opacity .25s}
+.duel-call{position:absolute;left:0;right:0;top:70.6%;margin:0;font-size:min(clamp(1.15rem,3.5cqi,1.9rem),6cqi);font-weight:600;line-height:1.15;color:var(--gold);text-shadow:0 1px 2px #000,0 0 14px rgba(0,0,0,.85);opacity:0;transition:opacity .25s}
+@media (min-width:641px){.duel-call{font-size:min(clamp(1.15rem,3.5cqi,1.9rem),3.6cqi)}}      /* here the buttons stand in the picture: also with large letters the call stays above them */
 .duel-call.on{opacity:1}
 .duel-call.guard{color:var(--ice)}
 .duel-call small{display:block;font-size:.62em;font-weight:500;color:#eadfce;margin-top:.15em}
@@ -27,7 +28,8 @@
 .duel-dmg.weak{font-size:clamp(1.15rem,3.2cqi,1.8rem);font-weight:600;color:#b9ab9b;--up:-6cqi}
 .duel-dmg.strong{font-size:clamp(2.2rem,8cqi,4.4rem);color:#ffb95e}
 .duel-dmg.perfect{font-size:clamp(3rem,12cqi,6.6rem);color:#fff3d8;text-shadow:0 2px 4px #3a1200,0 0 18px #ff8a2a,0 0 44px rgba(255,110,20,.8)}
-.duel-dmg.boosted{color:#e4f3ff;text-shadow:0 2px 4px #03101f,0 0 18px #4aa8ff,0 0 40px rgba(60,150,255,.8)}
+.duel-dmg small{display:block;margin-top:.1em;font-size:clamp(.95rem,.3em,1.35rem);font-weight:600;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 12px #000}
+.duel-dmg.boosted.focus{color:#e4f3ff;text-shadow:0 2px 4px #03101f,0 0 18px #4aa8ff,0 0 40px rgba(60,150,255,.8)}
 .duel-dmg.you{top:54%;color:#ff6a50;font-size:clamp(2.2rem,7.500cqi,4rem);--up:-4cqi}
 .duel-dmg.less{font-size:clamp(1.6rem,5cqi,2.8rem)}
 @keyframes dmg{0%{opacity:0;transform:translate(-50%,-10%) scale(1.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}62%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(-50% + var(--up))) scale(.96)}}
@@ -38,7 +40,7 @@
 
 .duel-top{position:absolute;left:15%;right:15%;top:0;height:18%}
 .duel-name{position:absolute;left:0;right:0;top:27%;margin:0;font-size:clamp(1rem,3cqi,1.6rem);font-weight:600;line-height:1.1;color:var(--gold);letter-spacing:.04em;text-shadow:0 1px 3px #000}
-.duel-hp{position:absolute;height:3.1%;min-height:14px;background:#120709;border:1px solid rgba(0,0,0,.75);border-radius:5px;overflow:hidden;font-size:clamp(.72rem,1.75cqi,.95rem)}
+.duel-hp{position:absolute;height:3.1%;min-height:max(14px,1.2em);line-height:1.2;background:#120709;border:1px solid rgba(0,0,0,.75);border-radius:5px;overflow:hidden;font-size:min(clamp(.72rem,1.75cqi,.95rem),3.3cqi)}
 .duel-hp-wolf{left:3%;right:3%;top:73%;height:17%}
 .duel-hp-you{left:20%;right:20%;bottom:2.1%}
 .duel-fill{position:absolute;inset:0;transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.3,1);background:linear-gradient(90deg,#8f0a4c,#e23a7c 70%,#f59ac0)}
@@ -62,7 +64,12 @@
 .duel-moves button[aria-disabled=true] span{color:#a99c8c}
 .duel-moves button.live img{filter:brightness(1.35);box-shadow:0 0 0 2px var(--focus),0 0 26px rgba(255,170,80,.55)}
 .duel-moves button.live span{color:var(--focus)}
-.duel-moves button.ready::after{content:"";position:absolute;right:-5px;top:-5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff0c8,#ff9b3d 55%,#a83b0a);box-shadow:0 0 12px #ff9b3d}
+/* the bonus kept for the next Attack: beside the button, on the stone; on an upright phone on its upper edge */
+.duel-next{position:absolute;right:calc(100% + 8px);top:calc(4.9cqi - 1.4em);width:max-content;padding:.34em .6em .38em;border-radius:5px;font-style:normal;font-size:min(clamp(.8rem,1.9cqi,1rem),2.7cqi);line-height:1.18;text-align:center;color:#e4f3ff;background:#0a2340;box-shadow:inset 0 0 0 1.5px #5aaeff,0 0 18px rgba(74,168,255,.6);pointer-events:none;animation:earned .5s cubic-bezier(.2,.9,.3,1.25) both}
+.duel-next.guard{color:#ffeccb;background:#33200c;box-shadow:inset 0 0 0 1.5px #d9b06a,0 0 18px rgba(217,176,106,.5)}
+.duel-next b{display:block;font-weight:600}.duel-next em{font-style:normal;font-size:1.16em;font-weight:700;white-space:nowrap}
+.duel-next small{display:block;font-size:.86em;font-weight:500;opacity:.92}
+@keyframes earned{0%{opacity:0;transform:scale(1.5)}100%{opacity:1;transform:none}}
 .duel :focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:6px}
 
 .duel-end{position:absolute;left:14%;right:14%;top:17.5%;bottom:14.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;padding:12px;background:rgba(10,7,9,.66);animation:duelin .6s ease both}
@@ -75,16 +82,38 @@
 .duel .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font:650 1rem/1 var(--serif);text-decoration:none;cursor:pointer;border:0}
 .duel .btn-primary{background:linear-gradient(180deg,#ffb15e,#e2792a);color:#1d0d03}
 .duel .btn-ghost{background:rgba(13,10,12,.55);color:var(--text);border:1px solid rgba(239,231,220,.45)}
-.duel-say{min-height:3.1em;max-width:34em;margin:18px auto 0;font-size:1.06rem;line-height:1.5}
+/* what to do: two steps right under the buttons. Before the first press both are lit; while the bar runs the second one; while the turn plays out neither. They always keep their place, nothing jumps. */
+.duel-guide{width:min(100%,860px);margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.duel-guide p{margin:0}
+.duel-how{padding-top:10px}
+.duel-tag{font-size:1rem;font-weight:600;line-height:1.3;color:var(--ember-hi)}
+.duel-steps{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px clamp(14px,2.2vw,30px);margin:6px 0 0;padding:0;text-align:left}
+.duel-steps li{counter-increment:step;display:flex;gap:10px;align-items:flex-start;font-size:1.06rem;line-height:1.32;text-wrap:pretty;transition:opacity .2s,color .2s}
+.duel-steps li::before{content:counter(step);flex:none;display:grid;place-items:center;box-sizing:border-box;width:1.72em;height:1.72em;margin-top:.02em;border:1.5px solid var(--ember);border-radius:50%;font-weight:600;line-height:1;color:var(--ember-hi);transition:background .2s,color .2s,box-shadow .2s}
+.duel-box[data-state=bar]~.duel-guide li:first-child,.duel-box[data-state=busy]~.duel-guide li,.duel-box[data-state=over]~.duel-guide li{opacity:.5}
+.duel-box[data-state=bar]~.duel-guide li:last-child{color:var(--focus)}
+.duel-box[data-state=bar]~.duel-guide li:last-child::before{color:#241003;background:var(--ember-hi);box-shadow:0 0 16px rgba(255,160,70,.75)}
+.duel-say{min-height:1.5em;max-width:34em;margin:8px auto 0!important;font-size:1.06rem;line-height:1.5}
+.duel-say.hush{opacity:0;white-space:nowrap;overflow:hidden}
+.duel-tip{margin-top:8px!important;font-size:1rem;line-height:1.32;color:#a9d4ff;text-wrap:balance}
 
 /* phone: the frame stands taller, as in the game, the outer stone steps run past the edge, the buttons come under the thumbs */
 @media (max-width:539px),(max-width:640px) and (min-height:521px){
   .duel{padding-left:0;padding-right:0;overflow:hidden;overflow:clip}
-  .duel-words,.duel-say{padding:0 20px}
-  .duel-box{width:112vw;margin-left:-6vw;aspect-ratio:1/1.04;margin-bottom:112px}
-  .duel-moves{bottom:-104px;gap:22px}
-  .duel-moves button{width:76px;font-size:1rem}
+  .duel-words,.duel-guide{padding:0 20px;box-sizing:border-box}
+  .duel-say{min-height:3em}
+  .duel-box{width:112vw;margin-left:-6vw;aspect-ratio:1/1.04}
+  .duel-how{padding-top:6px;margin-bottom:118px}
+  .duel-steps{grid-template-columns:minmax(0,1fr);gap:5px;width:fit-content;margin-left:auto;margin-right:auto}
+  .duel-steps li,.duel-tag,.duel-tip{font-size:min(1rem,5.9vw);line-height:1.3}      /* very large letters: the bar has to stay on the screen together with the buttons */
+  .duel-moves{bottom:auto;top:calc(100% + var(--how,130px) + 10px);gap:22px}
+  .duel-moves button{width:76px;font-size:min(1rem,5.9vw)}
+  /* the sign takes the place of the line about Focus, right above Attack, with a small tip that points down to it */
+  .duel-next{right:auto;left:0;top:auto;bottom:calc(100% + 7px);padding:.2em .6em .26em;font-size:min(.9rem,4.5vw);white-space:nowrap;transform-origin:38px 100%}
+  .duel-next::after{content:"";position:absolute;left:32px;top:100%;border:6px solid transparent;border-top-color:#5aaeff;border-bottom:0}.duel-next.guard::after{border-top-color:#d9b06a}
+  .duel-next b,.duel-next small{display:inline}
+  .duel-box.boost~.duel-guide .duel-tip{visibility:hidden}
   .duel-hp-wolf{top:71%;height:19%}
 }
 @keyframes dmgcalm{0%,75%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
-@media (prefers-reduced-motion:reduce){.duel *:not(.duel-dmg){animation:none!important}.duel .duel-dmg{animation:dmgcalm 1.15s linear both}.duel-films video,.duel-moves img{transition:none}}
+@media (prefers-reduced-motion:reduce){.duel *:not(.duel-dmg){animation:none!important}.duel .duel-dmg{animation:dmgcalm 1.15s linear both}.duel-films video,.duel-moves img,.duel-steps li,.duel-steps li::before{transition:none}}
