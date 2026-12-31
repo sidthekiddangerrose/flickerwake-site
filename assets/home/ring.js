@@ -16,12 +16,12 @@
   function glow() { return M.play(burn).then(function (how) { if (how === "played" && rite.hidden) scene(true); }); }
 
   function lay(p, b) {
-    if (p.done) return; p.done = true; if (!--left) hint.textContent = "\u00a0"; blaze.preload = burn.preload = "auto"; M.wake(blaze); M.wake(burn); if (snd) snd.wake(); b.classList.add("gone"); var disc = b.firstChild, d = disc.getBoundingClientRect(), t = p.laid.getBoundingClientRect(), ms = calm.matches ? 0 : 620;
+    if (p.done) return; p.done = true; if (window.FWFunnel) window.FWFunnel.relic(p.kind); if (!--left) hint.textContent = "\u00a0"; blaze.preload = burn.preload = "auto"; M.wake(blaze); M.wake(burn); if (snd) snd.wake(); b.classList.add("gone"); var disc = b.firstChild, d = disc.getBoundingClientRect(), t = p.laid.getBoundingClientRect(), ms = calm.matches ? 0 : 620;
     if (ms && disc.animate) disc.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + ((t.left + t.width / 2 - d.left - d.width / 2) * 0.35) + "px," + ((t.top - d.top) * 0.2 - 18) + "px) scale(.92)", opacity: 1, offset: 0.35 }, { transform: "translate(" + (t.left + t.width / 2 - d.left - d.width / 2) + "px," + (t.top + t.height / 2 - d.top - d.height / 2) + "px) scale(" + t.width / d.width + "," + t.height / d.height + ")", opacity: 0.2 }], { duration: ms, easing: "cubic-bezier(.5,0,.8,.6)", fill: "forwards" }); else disc.style.visibility = "hidden";
     p.laid.classList.add("on"); setTimeout(function () { p.runes.classList.add("on"); b.disabled = true; b.style.visibility = "hidden"; if (snd) snd.say(HERE + "v/ring-" + p.kind + ".m4a"); if (++came === 3) setTimeout(fire, ms ? 700 : 0); else if (left) { hint.textContent = left === 2 ? "Two more." : "One more."; var n = list.querySelector(".relic:not(.gone)"); if (document.activeElement === document.body || document.activeElement === b) n.focus({ preventScroll: true }); } }, ms);
   }
   function fire() {
-    function done() { last.classList.add("lit-ring"); document.body.classList.add("lit-world"); hint.textContent = "The flame consumes the relics and burns brighter."; if (!lit) go.remove(); }
+    function done() { last.classList.add("lit-ring"); if (window.FWFunnel) window.FWFunnel.ignite(); document.body.classList.add("lit-world"); hint.textContent = "The flame consumes the relics and burns brighter."; if (!lit) go.remove(); }
     if (!M.on()) { last.classList.remove("has-rite"); rite.remove(); shine.remove(); list.remove(); done(); if (snd) setTimeout(function () { snd.say(HERE + "v/ring-fire.m4a"); }, 700); return; }
     lit = 1; blaze.classList.add("on"); setTimeout(function () { parts.forEach(function (p) { p.runes.classList.add("out"); }); }, 1150);      /* the runes stay until the film lights its own */
     if (snd) snd.say(HERE + "v/ring-fire.m4a"); setTimeout(done, 1100);
