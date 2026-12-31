@@ -15,13 +15,13 @@ h1,h2,p,ul,blockquote{margin:0;padding:0}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font:600 1.1rem/1.1 var(--serif);text-decoration:none;border-radius:3px}
 .b-fire{color:#241003;background:linear-gradient(180deg,#ffc676,#ee8a34 62%,#d9691f);box-shadow:0 0 34px rgba(255,140,50,.28)}
-.b-lock{color:var(--moon);background:rgba(6,16,23,.62);box-shadow:inset 0 0 0 1px rgba(169,196,210,.36);cursor:default}
+.b-lock{white-space:nowrap;color:var(--moon);background:rgba(6,16,23,.62);box-shadow:inset 0 0 0 1px rgba(169,196,210,.36);cursor:default}
 .stay{transition:opacity .3s,visibility .3s;position:fixed;right:var(--side);top:18px;z-index:10;padding:9px 16px;font-size:1rem;line-height:1.2;color:var(--bone);text-decoration:none;background:#061017;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(243,232,216,.3)}
 .stay.off{opacity:0;visibility:hidden}
 @media (hover:hover){.b-fire:hover{background:linear-gradient(180deg,#ffd694,#f79a45 62%,#e2752a)}.stay:hover{color:#241003;background:var(--flame)}}
 
 /* first screen: Alden looks at the wolf, and the wolf can be fought */
-.first{position:relative;isolation:isolate;min-height:max(640px,100svh);display:grid;grid-template-columns:minmax(290px,23vw) 1fr minmax(0,min(50vw,calc((100svh - 170px)*1.243),860px));align-items:center;padding:0 var(--side);overflow:hidden}
+.first{position:relative;isolation:isolate;min-height:max(640px,100svh);display:grid;grid-template-columns:minmax(290px,23vw) 1fr minmax(0,min(50vw,calc((100svh - 170px)*1.243),860px));align-items:center;padding:0 var(--side);overflow:hidden;overflow:clip}
 .first-night{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 0;z-index:-3}
 /* the wolf's fire is the only warm light here: it falls on the trees and hangs in the mist beside the stone frame, and gets weaker toward the left */
 .first{--duel:min(50vw,calc((100svh - 170px)*1.243),860px);--fire:calc(100% - var(--side) - var(--duel) + 2vw)}
@@ -36,13 +36,13 @@ h1,h2,p,ul,blockquote{margin:0;padding:0}
 .hook{text-wrap:balance;max-width:min(17em,19.500vw);color:#dbe5ea;line-height:1.5}
 .date{font-size:clamp(2.1rem,3vw,2.900rem);line-height:1.1;font-weight:500;color:var(--flame);margin:.8em 0 .5em}
 .first .acts{flex-direction:column;align-items:stretch;max-width:min(300px,21vw)}
-.first .b{padding:0 14px}
+.first .b{padding:0 14px}.first .b-lock{font-size:clamp(.95rem,1.350vw,1.1rem)}
 .first .duel{grid-column:3;max-width:none;width:100%;margin:0;padding:26px 0 0}
 @media (min-width:641px){.first .duel-box{width:100%}}
 .first .duel-say{min-height:3em;margin-top:12px;text-shadow:0 1px 8px var(--night)}
 
 /* the people: cold until the light reaches them */
-.people{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(44px,6vh,90px);background:var(--night)}
+.people{position:relative;isolation:isolate;overflow:hidden;overflow:clip;padding-top:clamp(44px,6vh,90px);background:var(--night)}
 .people-ring{position:absolute;inset:0;width:100%;height:88%;object-fit:cover;object-position:50% 40%;z-index:-2;opacity:.62}
 .people::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--night),rgba(10,23,32,.15) 26%,rgba(10,23,32,.35) 56%,var(--night) 78%)}
 .people-head{padding:0 var(--side)}
@@ -85,6 +85,7 @@ h1,h2,p,ul,blockquote{margin:0;padding:0}
 .person img,.person-name{transition:filter .4s,color .4s,--r .7s cubic-bezier(.2,.7,.2,1)}
 .telling .person:not(.tells) img{filter:grayscale(.8) brightness(.15) sepia(.35) hue-rotate(165deg) saturate(1.500)}
 .telling .person:not(.tells) .person-name{color:#5d7480}
+@media (min-width:1101px){.alden.tells~.sera .person-name,.alden.tells~.varos .person-name,.sera.tells~.varos .person-name,.sera.tells~.runeforger .person-name,.varos.tells~.runeforger .person-name,.varos.tells~.alchemist .person-name,.sera:has(~.runeforger.tells) .person-name,.varos:has(~.runeforger.tells) .person-name,.varos:has(~.alchemist.tells) .person-name,.runeforger:has(~.alchemist.tells) .person-name{color:transparent}}      /* the story lies over the two names beside it */
 /* the torch: 14 pictures of the flame from the game's own film, the flame stands where the pointer is */
 .torch{position:absolute;left:-29px;top:-75px;transform-origin:29px 75px;z-index:7;width:56px;height:199px;background:url(p/torch.webp) 0 0/1400% 100% no-repeat;opacity:0;pointer-events:none;animation:torch 1s steps(14) infinite;transition:opacity .15s}
 .holds .torch{opacity:1}.telling .torch{opacity:0;transition:none}
@@ -118,7 +119,7 @@ h1,h2,p,ul,blockquote{margin:0;padding:0}
 .film:not(.film-big) .film-play::before,.film:not(.film-big) .film-play::after{left:calc(100% - 38px);top:38px}      /* in the corner, so that it covers nothing in the picture */
 @media (hover:hover){.film-play:hover::before{background:var(--flame)}.film-play:hover::after{border-left-color:#241003}}
 .show{width:min(100vw - 2*clamp(0px,5vw,72px),calc((100svh - 84px)*1.7778),1500px);max-width:none;max-height:none;margin:auto;padding:0;border:0;color:var(--bone);background:none}
-.show::backdrop{background:rgba(3,8,12,.93)}
+.show::backdrop{background:#03080c}
 .show video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .show-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:0 12px}
 .show-bar button{min-height:46px;padding:0 22px;border:0;border-radius:3px;color:#241003;background:var(--flame);font:600 1.05rem/1 var(--serif);cursor:pointer}
@@ -139,7 +140,7 @@ html:has(.show[open]){overflow:hidden}
 .maker a{color:var(--bone)}
 
 /* the end: the same ring, lit */
-.last{position:relative;isolation:isolate;min-height:min(100svh,62vw);display:flex;align-items:center;padding:clamp(80px,14vh,160px) var(--side);overflow:hidden}
+.last{position:relative;isolation:isolate;min-height:min(100svh,62vw);display:flex;align-items:center;padding:clamp(80px,14vh,160px) var(--side);overflow:hidden;overflow:clip}
 .last-ring{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;z-index:-2}
 .last::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--night),transparent 24%,transparent 80%,var(--deep)),linear-gradient(90deg,rgba(6,16,23,.86),rgba(6,16,23,.5) 38%,transparent 62%)}
 .last-words{max-width:35rem}
@@ -169,7 +170,8 @@ html:has(.show[open]){overflow:hidden}
   .last::before{background:linear-gradient(180deg,var(--night),transparent 90px,transparent min(84vw,600px),var(--night) min(127vw,890px))}
 }
 /* a phone held sideways: the fight as high as the window */
-@media (min-width:641px) and (max-height:520px) and (orientation:landscape){.first .duel{padding-top:24px}.first .duel-box{width:min(100%,calc((100svh - 14px)*1.243))}.first .duel-end:not([hidden])~.duel-moves{visibility:hidden}.first .duel-end-b{flex-wrap:nowrap;gap:8px}.first .duel-end-b .btn{padding:0 10px;font-size:.95rem;white-space:nowrap}}
+@container (max-width:460px){.duel-box:has(.duel-end:not([hidden])) .sound{visibility:hidden}}      /* small box: the headline of the end card needs the corner of the sound button */
+@media (min-width:540px) and (max-height:520px) and (orientation:landscape){.first .duel{padding-top:24px}.first .duel-box{width:min(100%,calc((100svh - 14px)*1.243))}.first .duel-end:not([hidden])~.duel-moves{visibility:hidden}.first .duel-end-b{flex-wrap:nowrap;gap:8px}.first .duel-end-b .btn{padding:0 10px;font-size:.95rem;white-space:nowrap}}
 /* a tablet: no room beside the person, so the longer story stands below the words, across the page */
 @media (min-width:761px) and (max-width:1100px){
   .long,.runeforger .long,.alchemist .long,.varos .long{position:static;align-self:flex-start;width:500%;padding:22px var(--side) 0}.long::before{display:none}.long p{max-width:42em;margin:0 auto;font-size:1.15rem}.shut{display:block;margin:1em auto 0}

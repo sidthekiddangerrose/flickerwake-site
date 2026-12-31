@@ -1,0 +1,41 @@
+/* the road to Varos: the game's map, cold until the torch passes; a place opens as a growing ring of light */
+.road{position:relative;padding-top:clamp(60px,10vh,120px);background:var(--night)}
+.road-head{position:relative;z-index:3;padding:0 var(--side) clamp(14px,2.500vh,28px)}
+.road-head h2{font-size:clamp(2.1rem,4.600vw,4.300rem);line-height:1.04;font-weight:500;text-wrap:balance}
+.road-hint{margin-top:.7em;color:var(--moon);font-size:1.15rem}
+.land{--lx:52%;--ly:62%;position:relative;overflow:hidden;overflow:clip;isolation:isolate;aspect-ratio:2400/1339}      /* clip: the map is wider than a phone, and nothing may push it sideways */
+.ground{position:absolute;inset:0}
+.ground>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.land::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(var(--night),transparent 9%,transparent 86%,var(--night)),linear-gradient(90deg,var(--night),transparent 7%,transparent 93%,var(--night))}
+.has-road .land-cold{filter:grayscale(.85) brightness(.52) sepia(.4) hue-rotate(165deg) saturate(1.600) contrast(1.06)}
+.has-road .land-warm{filter:brightness(.92) saturate(1.05);-webkit-mask-image:radial-gradient(circle max(17vw,170px) at var(--lx) var(--ly),#000 24%,rgba(0,0,0,.5) 58%,transparent);mask-image:radial-gradient(circle max(17vw,170px) at var(--lx) var(--ly),#000 24%,rgba(0,0,0,.5) 58%,transparent)}
+.stops,.mist{list-style:none;margin:0;padding:0}
+.at-camp{--x:41.3%;--y:72%}.at-cross{--x:28.900%;--y:65%}.at-gloam{--x:14.900%;--y:49.500%}.at-wolf{--x:32.600%;--y:42.600%}.at-hunters{--x:21%;--y:32%}.at-grave{--x:28%;--y:82%}.at-vault{--x:57%;--y:88%}.at-ring{--x:52.200%;--y:58%}
+.at-fringe{--x:63%;--y:70%}.at-mire{--x:66%;--y:43%}.at-stone{--x:53.700%;--y:35%}.at-storm{--x:47%;--y:20%}
+.has-road .stop>h3,.has-road .stop>p{display:none}
+.mark{position:absolute;z-index:2;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;min-height:44px;padding:10px 12px;border:0;background:none;color:var(--moon);font:500 clamp(1rem,1.250vw,1.250rem)/1.2 var(--serif);text-shadow:0 0 6px #02080c,0 0 14px #02080c,0 1px 2px #000;white-space:nowrap;cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
+.mark::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--moon);box-shadow:0 0 0 4px rgba(6,16,23,.7),0 0 14px 5px rgba(120,170,200,.35);transition:background .3s,box-shadow .3s}
+.mark.near,.mark:focus-visible{color:var(--flame)}
+.mark.near::before,.mark:focus-visible::before,.mark.been::before{background:var(--flame);box-shadow:0 0 0 4px rgba(6,16,23,.7),0 0 22px 9px rgba(255,150,60,.55)}
+.mist li{position:absolute;z-index:1;left:var(--x);top:var(--y);transform:translate(-50%,-50%);color:rgba(169,196,210,.6);font-size:clamp(.95rem,1.100vw,1.100rem);letter-spacing:.02em;filter:blur(.7px);white-space:nowrap;pointer-events:none}
+body:not(:has(.has-road)) .land{aspect-ratio:auto;padding:24px var(--side)}body:not(:has(.has-road)) .ground,body:not(:has(.has-road)) .ground>img{position:static;height:auto}body:not(:has(.has-road)) .land-warm{display:none}body:not(:has(.has-road)) .mist{display:none}
+/* the place itself: fills the map, opened from the point on the road */
+.place{position:absolute;inset:0;z-index:5;overflow:hidden;background:var(--deep);clip-path:circle(0 at var(--x) var(--y));visibility:hidden;transition:clip-path .55s cubic-bezier(.5,0,.8,.4),visibility 0s .55s}
+.place.open{clip-path:circle(125% at var(--x) var(--y));visibility:visible;transition:clip-path .95s cubic-bezier(.2,.6,.2,1),visibility 0s}
+.place img,.place video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.place video{opacity:0;transition:opacity .4s}.place video.on{opacity:1}
+.place::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(6,16,23,.94),rgba(6,16,23,.55) 26%,transparent 52%),linear-gradient(90deg,var(--night),transparent 6%,transparent 94%,var(--night)),linear-gradient(var(--night),transparent 10%)}
+.place-words{position:absolute;z-index:2;left:var(--side);right:var(--side);bottom:clamp(20px,4vw,58px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 40px}
+.place-words h3{margin:0;font-size:clamp(2rem,4vw,3.700rem);line-height:1.05;font-weight:500;color:var(--flame)}
+.place-words p{max-width:34em;margin-top:.5em;font-size:clamp(1.0625rem,1.450vw,1.420rem);line-height:1.5}
+.place-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.place-acts button{min-height:48px;padding:0 20px;border:0;border-radius:3px;font:600 1.0625rem/1.2 var(--serif);color:var(--bone);background:rgba(6,16,23,.75);box-shadow:inset 0 0 0 1px rgba(255,180,92,.55);cursor:pointer}
+@media (hover:hover){.place-acts button:hover{color:#241003;background:var(--flame)}}
+.road .torch{z-index:6}.road.holds:not(.inside) .land,.road.holds:not(.inside) .mark{cursor:none}.road.holds.inside .torch{opacity:0;transition:none}
+@media (max-width:760px){
+  .land{aspect-ratio:1/1.12}.ground{inset:auto;left:-15vw;top:3vw;width:185vw;height:103vw}.at-vault{--x:54%}.mist .at-stone{--x:50.5%;--y:41.6%}.mist .at-mire,.mist .at-fringe{display:none}.at-gloam .mark,.at-hunters .mark{align-items:flex-start;transform:translate(-19px,-50%)}
+  .place-words{display:block}.place-acts{justify-content:flex-start;flex-wrap:nowrap;gap:8px;margin-top:18px}.place-acts button{padding:0 13px;font-size:1rem;white-space:nowrap}
+}
+@media (max-width:374px){.mark{padding:5px 12px;font-size:.9375rem}.place-acts{flex-wrap:wrap;gap:6px}.place-acts button{flex:1 1 auto;padding:0 8px}}
+@media (max-width:359px){.mist .at-stone{--x:51.5%}.place-acts button{padding:0 5px;font-size:.9375rem}}
+@media (prefers-reduced-motion:reduce){.place,.place.open,.place video,.mark,.mark::before{transition:none}}

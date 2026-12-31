@@ -1,0 +1,31 @@
+/* what hunts you: four of them side by side in the dark; the one you turn to grows and comes at you */
+.hunts{position:relative;padding:clamp(70px,12vh,140px) 0 clamp(50px,9vh,100px);background:var(--night)}
+.hunts-head{padding:0 var(--side) clamp(18px,3vh,34px)}
+.hunts-head h2{font-size:clamp(2.1rem,4.600vw,4.300rem);line-height:1.04;font-weight:500;text-wrap:balance}
+.hunts-hint{margin-top:.7em;color:var(--moon);font-size:1.15rem}
+.hunts-hint{display:flex;align-items:center;gap:6px}.hunts .sound{position:static;color:var(--moon);background:none}
+.hunters{display:flex;height:clamp(420px,74vh,780px);list-style:none;margin:0;padding:0}
+.hunter{position:relative;flex:1 1 0;min-width:0;overflow:hidden;isolation:isolate}
+.hunter button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:var(--deep);color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hunter img,.hunter video{position:absolute;top:0;left:50%;height:100%;width:auto;min-width:100%;max-width:none;aspect-ratio:16/9;object-fit:cover;transform:translateX(-50%)}
+.hunter video{opacity:0;transition:opacity .3s}.hunter video.on{opacity:1}
+.hunter button::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,23,32,.96),rgba(10,23,32,.5) 22%,transparent 46%),linear-gradient(var(--night),transparent 14%),linear-gradient(90deg,var(--night),transparent 16%,transparent 84%,var(--night))}
+.hunter-words{position:absolute;z-index:2;left:clamp(18px,2.600vw,44px);right:clamp(14px,2vw,34px);bottom:clamp(20px,3.500vh,40px);display:block}
+.hunter-name{display:block;font-size:clamp(1.35rem,2.300vw,2.300rem);line-height:1.1;color:var(--moon)}
+.hunter-sign{display:block;max-width:24em;margin-top:.45em;font-size:clamp(1.0625rem,1.450vw,1.420rem);line-height:1.4;min-height:2.8em}
+.hunter button:focus-visible{outline:3px solid var(--flame);outline-offset:-5px}
+.peak{display:flex;justify-content:center;padding:clamp(30px,6vh,60px) var(--side) 0;margin:0}
+.road-peak{padding-top:clamp(24px,4vh,44px)}
+@media (min-width:761px){
+  .has-hunt .hunter{transition:flex-grow .7s cubic-bezier(.2,.7,.2,1)}.has-hunt .hunter.on{flex-grow:2.500}
+  .has-hunt .hunter img,.has-hunt .hunter video{transition:filter .5s,opacity .3s}.has-hunt .hunter:not(.on) img,.has-hunt .hunter:not(.on) video{filter:grayscale(1) sepia(.42) hue-rotate(165deg) saturate(.9) brightness(.52)}      /* out of the light: gray and dark with a little cold blue; the embers only dim */
+  .has-hunt .hunter-sign{opacity:0;white-space:normal;width:min(24em,38vw);transition:opacity .2s}.has-hunt .hunter.on .hunter-sign{opacity:1;transition:opacity .4s .25s}.has-hunt .hunter.on .hunter-name{color:var(--flame)}
+  .hunter:first-child .hunter-words{left:var(--side)}
+}
+.hunts.holds .hunter button{cursor:none}.hunters>.torch{position:absolute;z-index:8;list-style:none}.hunters{position:relative}
+@media (max-width:760px){
+  .hunters{display:block;height:auto}.hunter{height:78vw;margin-bottom:2px}.hunter-words{left:var(--side);right:var(--side);bottom:16px}.hunter-name{font-size:1.7rem;color:var(--flame)}.hunter-sign{font-size:1.12rem;min-height:0}
+  .hunter button::after{background:linear-gradient(0deg,var(--night) 3%,rgba(10,23,32,.6) 24%,transparent 48%),linear-gradient(var(--night),transparent 12%)}
+}
+@media (prefers-reduced-motion:reduce){.has-hunt .hunter,.has-hunt .hunter img,.has-hunt .hunter-sign{transition:none}}
+.hunts{overflow-x:clip}      /* the torch in the pointer may leave the picture on the right, the page must not grow with it */

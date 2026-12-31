@@ -27,12 +27,12 @@
   {"@context":"https://schema.org","@type":"VideoGame","name":"Flickerwake","url":"https://store.steampowered.com/app/4447800/Flickerwake/","sameAs":"https://flickerwake.com/","description":"A classic RPG. One evening. A dark fantasy RPG with illustrated exploration, timing-based turn-based combat, rune crystals and a story about a mother's legacy.","genre":["Role-playing","Dark fantasy"],"gamePlatform":["Windows","macOS"],"applicationCategory":"Game","image":"https://flickerwake.com/assets/img/og-1231.jpg","publisher":{"@type":"Organization","name":"Emberfall Studios","legalName":"Rose Consulting LLC","url":"https://roseconsulting.app/"},"author":{"@type":"Organization","name":"Emberfall Studios"}}
   </script>
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/home/bar.css?v=1231b">
-  <link rel="stylesheet" href="/assets/home/page.css?v=1231b">
-  <script src="/assets/home/sound.js?v=1231b" defer></script>
-  <script src="/assets/home/hit.js?v=1231b" defer></script>
-  <script src="/assets/home/bar.js?v=1231b" defer></script>
-  <script src="/assets/home/page.js?v=1231b" defer></script>
+  <link rel="stylesheet" href="/assets/home/bar.css?v=1231c">
+  <link rel="stylesheet" href="/assets/home/page.css?v=1231c"><link rel="stylesheet" href="/assets/home/road.css?v=1231c"><link rel="stylesheet" href="/assets/home/hunt.css?v=1231c"><link rel="stylesheet" href="/assets/home/ring.css?v=1231c">
+  <script src="/assets/home/sound.js?v=1231c" defer></script>
+  <script src="/assets/home/hit.js?v=1231c" defer></script>
+  <script src="/assets/home/bar.js?v=1231c" defer></script>
+  <script src="/assets/home/page.js?v=1231c" defer></script><script src="/assets/home/road.js?v=1231c" defer></script><script src="/assets/home/hunt.js?v=1231c" defer></script><script src="/assets/home/ring.js?v=1231c" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
       <img class="first-night" src="/assets/home/i/forest.webp" width="1600" height="982" alt="">
       <img class="first-night first-lit" src="/assets/home/i/forest.webp" width="1600" height="982" alt="">
       <img class="first-alden" src="/assets/home/p/alden-hero.webp" srcset="/assets/home/p/alden-hero-s.webp 800w, /assets/home/p/alden-hero.webp 1318w" sizes="(max-width:900px) 100vw, 56vw" width="1318" height="1177" alt="Alden in his horned helmet, firelight on the metal." fetchpriority="high">
-      <img class="first-haze" src="/assets/home/i/haze.webp" width="1500" height="620" alt="">
+      <img class="first-haze" src="/assets/home/i/haze.webp" width="1500" height="620" alt="" loading="lazy">
       <div class="first-words">
         <h1 id="name"><img src="/assets/home/i/logo-900.webp" width="900" height="251" alt="Flickerwake"></h1>
         <p class="line"><span>A classic RPG.</span> <span>One evening.</span></p>
@@ -129,6 +129,43 @@
           <div class="long" id="story-alchemist" hidden><p>Her shack’s lamp is the only working light in the village. It stays lit. When the rings burned properly, wounds healed clean. Now the fires are dying, and her potions have to work harder to do less. She has brewed for people who went up to the ridge. None came back to tell her if it helped. The day she can’t brew anything useful, she’ll go. Not yet.</p><button class="shut" type="button">Close</button></div>
         </li>
       </ul>
+    </section>
+
+    <section class="road" id="road" aria-labelledby="road-title">
+      <div class="road-head">
+        <h2 id="road-title">The road to Varos</h2>
+        <p class="road-hint" hidden><span class="by-mouse">Shine your torch on the road.</span><span class="by-touch">Tap a place on the road.</span></p>
+      </div>
+      <div class="land" data-road>
+       <div class="ground">
+        <img class="land-cold" src="/assets/home/i/map.webp" srcset="/assets/home/i/map-s.webp 1600w, /assets/home/i/map.webp 2400w" sizes="(max-width:760px) 140vw, 100vw" width="2400" height="1339" alt="The road on the map: camps, a wood, a graveyard and the Ember Ring; a storm stands over the ridge" loading="lazy" decoding="async">
+        <img class="land-warm" src="/assets/home/i/map.webp" srcset="/assets/home/i/map-s.webp 1600w, /assets/home/i/map.webp 2400w" sizes="(max-width:760px) 140vw, 100vw" width="2400" height="1339" alt="" loading="lazy" decoding="async">
+        <ol class="stops">
+          <li class="stop at-camp" data-place="camp"><h3>Old Ember Camp</h3><p>Tattered tents and abandoned gear crowd together around a low campfire, a few cold firepits and stacked crates. The camp is good at waiting.</p></li>
+          <li class="stop at-cross" data-place="cross"><h3>Ashen Cross</h3><p>A weathered stone cross marks a crossroads worn down by old boots and wheels. Boot-tracks cross here, then vanish, as if the road forgets people on purpose.</p></li>
+          <li class="stop at-gloam" data-place="gloam"><h3>Gloamwood Edge</h3><p>The trees knit together overhead, turning the path into a tunnel of branches and shadow. They feel close, like they’re counting your steps.</p></li>
+          <li class="stop at-wolf" data-place="wolf"><h3>Wolf Clearing</h3><p>Broken bones and old scars in the dirt mark where something has hunted many times before. This is not a resting place. It never was.</p></li>
+          <li class="stop at-hunters" data-place="hunters"><h3>Charred Hunter’s Camp</h3><p>Blackened lean-tos and a small fire in a ring of stones cling to the edge of Gloamwood. Whoever camped here left in a hurry, or never left at all.</p></li>
+          <li class="stop at-grave" data-place="grave"><h3>Graveyard Gate</h3><p>A crooked iron gate leans on its hinges, guarding a field of leaning stones. The stones haven’t needed guarding in a long time. The gate doesn’t know that.</p></li>
+          <li class="stop at-vault" data-place="vault"><h3>Sigil Vault</h3><p>Spiral sigils glow faintly in the stone, pulsing like a slow heartbeat beneath dust. The glow outlasted everything that made it.</p></li>
+          <li class="stop at-ring" data-place="ring"><h3>Ember Ring</h3><p>The altar stands. The embers breathe. Ash-smoke hangs here longer than it should, like it has nowhere worth going.</p></li>
+        </ol>
+        <ul class="mist" aria-label="Farther along the road"><li class="at-fringe">Emberwood Fringe</li><li class="at-mire">Ember Mire</li><li class="at-stone">Four-Way Stone</li><li class="at-storm">Storm Ridge</li></ul>
+       </div>
+      </div>
+      <p class="peak road-peak"><a class="b b-fire" href="https://store.steampowered.com/app/4447800/Flickerwake/?utm_source=flickerwake.com&amp;utm_medium=website&amp;utm_campaign=demo27&amp;utm_content=road" target="_blank" rel="noopener">Wishlist on Steam</a></p>
+    </section>
+
+    <section class="hunts" aria-labelledby="hunt-title">
+      <div class="hunts-head"><h2 id="hunt-title">What hunts you</h2>
+      <p class="hunts-hint"><span class="by-mouse">Shine your torch on one. It turns on you.</span><span class="by-touch">Tap one. It turns on you.</span></p></div>
+      <ul class="hunters" data-hunters>
+        <li class="hunter" data-hunt="wolf"><button type="button"><img src="/assets/home/i/hunt-wolf.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="hunter-words"><span class="hunter-name">Ash Wolf</span><span class="hunter-sign">The wolf drops low, ready to lunge.</span></span></button></li>
+        <li class="hunter" data-hunt="wisp"><button type="button"><img src="/assets/home/i/hunt-wisp.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="hunter-words"><span class="hunter-name">Charred Wisp</span><span class="hunter-sign">The wisp draws its burning tendrils back to lash.</span></span></button></li>
+        <li class="hunter" data-hunt="shade"><button type="button"><img src="/assets/home/i/hunt-shade.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="hunter-words"><span class="hunter-name">Ember Shade</span><span class="hunter-sign">Heat builds. The smoke around it thickens and glows.</span></span></button></li>
+        <li class="hunter" data-hunt="storm"><button type="button"><img src="/assets/home/i/hunt-storm.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="hunter-words"><span class="hunter-name">Storm Elemental</span><span class="hunter-sign">The storm up here is not weather. It’s resident.</span></span></button></li>
+      </ul>
+      <p class="peak"><a class="b b-fire" href="https://store.steampowered.com/app/4447800/Flickerwake/?utm_source=flickerwake.com&amp;utm_medium=website&amp;utm_campaign=demo27&amp;utm_content=hunters" target="_blank" rel="noopener">Wishlist on Steam</a></p>
     </section>
 
     <section class="films" id="trailer" aria-labelledby="films-title">

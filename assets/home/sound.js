@@ -25,9 +25,11 @@ window.FWSound = (function () {
     s.connect(g); g.connect(out); s.start(t, skip); live.push(s); s.onended = function () { live.splice(live.indexOf(s), 1); };
   }
   /* a spoken line; never two at once. With the sound switched off it stays silent, its words are on the page. */
-  var voice = null;
-  function quiet() { if (voice) { voice.pause(); voice = null; } }
-  function say(src) { quiet(); hush(); if (!on) return; voice = new Audio(src); var p = voice.play(); if (p) p.catch(function () {}); }
+  /* Safari lets a sound start some time after the press only from a player that was touched inside a press. So there is one player for all of them, and the first click on the page touches it. */
+  var voice = new Audio(), busy = false;
+  document.addEventListener("click", function touch() { document.removeEventListener("click", touch, true); voice.load(); }, true);
+  function quiet() { if (busy) { voice.pause(); busy = false; } }
+  function say(src) { quiet(); hush(); if (!on) return; busy = true; voice.src = src; var p = voice.play(); if (p) p.catch(function () {}); }
   function hush() { live.slice().forEach(function (s) { try { s.stop(); } catch (e) {} }); }
   function set(v) { on = !!v; if (on) wake(); else { hush(); quiet(); } told.forEach(function (f) { f(on); }); }
   /* the switch: a small round button; every one of them on the page shows the same state */

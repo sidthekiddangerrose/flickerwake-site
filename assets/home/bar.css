@@ -78,8 +78,8 @@
 .duel-say{min-height:3.1em;max-width:34em;margin:18px auto 0;font-size:1.06rem;line-height:1.5}
 
 /* phone: the frame stands taller, as in the game, the outer stone steps run past the edge, the buttons come under the thumbs */
-@media (max-width:640px){
-  .duel{padding-left:0;padding-right:0;overflow:hidden}
+@media (max-width:539px),(max-width:640px) and (min-height:521px){
+  .duel{padding-left:0;padding-right:0;overflow:hidden;overflow:clip}
   .duel-words,.duel-say{padding:0 20px}
   .duel-box{width:112vw;margin-left:-6vw;aspect-ratio:1/1.04;margin-bottom:112px}
   .duel-moves{bottom:-104px;gap:22px}
