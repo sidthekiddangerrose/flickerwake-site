@@ -169,9 +169,12 @@ html:has(.show[open]){overflow:hidden}
   .last-ring{height:min(128vw,900px);object-position:50% 100%}
   .last::before{background:linear-gradient(180deg,var(--night),transparent 90px,transparent min(84vw,600px),var(--night) min(127vw,890px))}
 }
+/* phones held upright: a small line for people who are not signed in at Steam */
+.first .acts .signed{display:none}
+@media (max-width:640px) and (orientation:portrait){.first .acts .signed{display:block;margin:-3px 0 1px;font-size:.92rem;line-height:1.35;color:var(--ash,#a9c3cf)}}
 /* a phone held sideways: the fight as high as the window */
 @container (max-width:460px){.duel-box:has(.duel-end:not([hidden])) .sound{visibility:hidden}}      /* small box: the headline of the end card needs the corner of the sound button */
-@media (min-width:540px) and (max-height:520px) and (orientation:landscape){.first .duel{padding-top:24px}.first .duel-box{width:min(100%,calc((100svh - 14px)*1.243))}.first .duel-end:not([hidden])~.duel-moves{visibility:hidden}.first .duel-end-b{flex-wrap:nowrap;gap:8px}.first .duel-end-b .btn{padding:0 10px;font-size:.95rem;white-space:nowrap}}
+@media (min-width:540px) and (max-height:520px) and (orientation:landscape){.first .duel{position:relative;padding-top:24px}.first .duel:has(.duel-box.fresh[data-state=ready]){padding-bottom:calc(3.18rem + 12px)}.first .duel-box.fresh[data-state=ready]~.duel-say{position:absolute;z-index:3;left:calc(50% - 27px);top:calc(24px + (100svh - 14px)*.2);transform:translateX(-50%);width:min(60%,calc((100svh - 14px)*.86 - 54px));min-height:0;margin:0;padding:.35em .55em;font-size:.9rem;line-height:1.4;text-align:center;background:rgba(6,16,23,.82);border-radius:3px;pointer-events:none}.first .duel-box{width:min(100%,calc((100svh - 14px)*1.243))}.first .duel-end:not([hidden])~.duel-moves{visibility:hidden}.first .duel-end-b{flex-wrap:nowrap;gap:8px}.first .duel-end-b .btn{padding:0 10px;font-size:.95rem;white-space:nowrap}}
 /* a tablet: no room beside the person, so the longer story stands below the words, across the page */
 @media (min-width:761px) and (max-width:1100px){
   .long,.runeforger .long,.alchemist .long,.varos .long{position:static;align-self:flex-start;width:500%;padding:22px var(--side) 0}.long::before{display:none}.long p{max-width:42em;margin:0 auto;font-size:1.15rem}.shut{display:block;margin:1em auto 0}

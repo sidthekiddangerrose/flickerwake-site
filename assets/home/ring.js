@@ -2,7 +2,7 @@
 (function () {
   "use strict"; var HERE = document.currentScript.src.replace(/[^\/]*$/, "");      /* pictures and films lie beside this script */
   var last = document.querySelector(".last"); if (!last) return;
-  var calm = window.matchMedia("(prefers-reduced-motion: reduce)"), still = last.querySelector(".last-ring"), words = last.querySelector(".last-words"), snd = window.FWSound, left = 3;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)"), still = last.querySelector(".last-ring"), words = last.querySelector(".last-words"), snd = window.FWSound, left = 3, came = 0;
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function film(name, loop) { var v = make("video", loop ? "rite-burn" : ""); v.muted = true; v.playsInline = true; v.loop = loop; v.preload = "none"; v.src = HERE + "m/" + name + ".mp4"; v.setAttribute("aria-hidden", "true"); return v; }
   var rite = make("div", "rite"), shine = make("div", "rite rite-shine"), cold = make("img", "rite-cold"), burn = film("ring-burn", true), blaze = film("ring-catch", false), list = make("ul", "relics"), hint = make("p", "rite-hint", "The ring is failing. Three relics are bound to it. Lay them down.");
@@ -13,9 +13,9 @@
   if (window.IntersectionObserver) { var near = new IntersectionObserver(function (E) { if (!E[0].isIntersecting) return; last.classList.add("near"); near.disconnect(); }, { rootMargin: "150% 0px" }); near.observe(last); } else last.classList.add("near");
 
   function lay(p, b) {
-    if (p.done) return; p.done = true; left--; blaze.preload = burn.preload = "auto"; if (snd) snd.wake(); b.classList.add("gone"); var disc = b.firstChild, d = disc.getBoundingClientRect(), t = p.laid.getBoundingClientRect(), ms = calm.matches ? 0 : 620;
+    if (p.done) return; p.done = true; if (!--left) hint.textContent = "\u00a0"; blaze.preload = burn.preload = "auto"; if (snd) snd.wake(); b.classList.add("gone"); var disc = b.firstChild, d = disc.getBoundingClientRect(), t = p.laid.getBoundingClientRect(), ms = calm.matches ? 0 : 620;
     if (ms && disc.animate) disc.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + ((t.left + t.width / 2 - d.left - d.width / 2) * 0.35) + "px," + ((t.top - d.top) * 0.2 - 18) + "px) scale(.92)", opacity: 1, offset: 0.35 }, { transform: "translate(" + (t.left + t.width / 2 - d.left - d.width / 2) + "px," + (t.top + t.height / 2 - d.top - d.height / 2) + "px) scale(" + t.width / d.width + "," + t.height / d.height + ")", opacity: 0.2 }], { duration: ms, easing: "cubic-bezier(.5,0,.8,.6)", fill: "forwards" }); else disc.style.visibility = "hidden";
-    p.laid.classList.add("on"); setTimeout(function () { p.runes.classList.add("on"); b.disabled = true; b.style.visibility = "hidden"; if (snd) snd.say(HERE + "v/ring-" + p.kind + ".m4a"); if (!left) setTimeout(fire, ms ? 700 : 0); else { hint.textContent = left === 2 ? "Two more." : "One more."; var n = list.querySelector(".relic:not(.gone)"); if (document.activeElement === document.body || document.activeElement === b) n.focus({ preventScroll: true }); } }, ms);
+    p.laid.classList.add("on"); setTimeout(function () { p.runes.classList.add("on"); b.disabled = true; b.style.visibility = "hidden"; if (snd) snd.say(HERE + "v/ring-" + p.kind + ".m4a"); if (++came === 3) setTimeout(fire, ms ? 700 : 0); else if (left) { hint.textContent = left === 2 ? "Two more." : "One more."; var n = list.querySelector(".relic:not(.gone)"); if (document.activeElement === document.body || document.activeElement === b) n.focus({ preventScroll: true }); } }, ms);
   }
   function fire() {
     function done() { last.classList.add("lit-ring"); document.body.classList.add("lit-world"); hint.textContent = "The flame consumes the relics and burns brighter."; }

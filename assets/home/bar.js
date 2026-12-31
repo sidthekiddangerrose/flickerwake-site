@@ -43,6 +43,7 @@
 
   function setup(box) {
     var $ = function (q) { return box.querySelector(q); }, say = box.parentNode.querySelector(".duel-say"), scene = $(".duel-scene"), still = $(".duel-still"), call = $(".duel-call"), hurt = $(".duel-hurt"), end = $(".duel-end"), moves = $(".duel-moves"), cv = $(".duel-bar"), g2 = cv.getContext("2d");
+    box.classList.add("fresh");      /* until the first press: sideways on a phone the line stands inside the frame */
     var B = {}, V = {}, media = box.getAttribute("data-media") || "", calm = window.matchMedia("(prefers-reduced-motion: reduce)"), stills = true, films = "none";      /* films: none, loading, there, broken */
     var S = null, bar = null, run = 0, misses = 0, sparks = [], side = 1, last = 0, raf = 0;
     Array.prototype.forEach.call(moves.querySelectorAll("button"), function (b) { B[b.getAttribute("data-move")] = b; });
@@ -214,7 +215,7 @@
       if (!thrift) { var near = new IntersectionObserver(function (L) { if (L.some(function (x) { return x.isIntersecting; })) { near.disconnect(); load(); } }, { rootMargin: "700px 0px" }); near.observe(box); }
       new IntersectionObserver(function (L) { var seen = L[L.length - 1].isIntersecting, v = V.stand; if (stills || !v || !v.classList.contains("on")) return; if (seen) v.play().catch(function () {}); else v.pause(); }).observe(box);      /* out of sight the wolf rests */
     }
-    Object.keys(B).forEach(function (k) { B[k].addEventListener("click", function (e) { if (box.getAttribute("data-state") === "ready") turn(k); else if (e.detail === 0) press(e); }); });      /* a move begins with a click; detail 0 = a screen reader's press */
+    Object.keys(B).forEach(function (k) { B[k].addEventListener("click", function (e) { if (box.getAttribute("data-state") === "ready") { box.classList.remove("fresh"); turn(k); } else if (e.detail === 0) press(e); }); });      /* a move begins with a click; detail 0 = a screen reader's press */
     box.addEventListener("pointerdown", function (e) { if (bar && bar.stop === null && (e.button || 0) === 0 && !e.target.closest(".sound")) press(e); });      /* it stops anywhere on the box, at the moment of the touch */
     document.addEventListener("keydown", function (e) { if (!bar || bar.stop !== null || (e.key !== " " && e.key !== "Enter")) return; if (e.target !== document.body && !box.contains(e.target) || e.target.closest && e.target.closest(".sound")) return; e.preventDefault(); if (!e.repeat) press(e); });
     document.addEventListener("keyup", function (e) { if (e.key === " " && box.getAttribute("data-state") !== "ready" && moves.contains(e.target)) e.preventDefault(); });

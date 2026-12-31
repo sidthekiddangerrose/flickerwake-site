@@ -7,15 +7,15 @@
 
   /* films open over the page; Close, Escape, a click beside the film or the browser's Back brings the visitor back to the same place. Without this script they play where they stand. */
   if (window.HTMLDialogElement) (function () {
-    var show = document.createElement("dialog"), v = document.createElement("video"), bar = document.createElement("div"), name = document.createElement("p"), shut = document.createElement("button");
+    var show = document.createElement("dialog"), at = null, v = document.createElement("video"), bar = document.createElement("div"), name = document.createElement("p"), shut = document.createElement("button");
     show.className = "show"; bar.className = "show-bar"; shut.type = "button"; shut.textContent = "Close"; v.controls = true; v.playsInline = true; bar.appendChild(name); bar.appendChild(shut); show.appendChild(bar); show.appendChild(v); document.body.appendChild(show);
     Array.prototype.forEach.call(document.querySelectorAll("video[data-film]"), function (f) {
       var fig = f.parentNode, b = document.createElement("button"); b.type = "button"; b.className = "film-play"; b.setAttribute("aria-label", "Play " + f.getAttribute("data-film")); f.controls = false; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); fig.classList.add("can"); fig.insertBefore(b, f.nextSibling);
-      b.addEventListener("click", function () { if (window.FWSound) window.FWSound.quiet(); name.textContent = fig.querySelector("figcaption").textContent; show.setAttribute("aria-label", name.textContent); v.poster = f.poster; v.src = f.currentSrc || f.src; show.showModal(); history.pushState({ film: true }, ""); v.focus(); var p = v.play(); if (p) p.catch(function () {}); }); });
+      b.addEventListener("click", function () { if (window.FWSound) window.FWSound.quiet(); name.textContent = fig.querySelector("figcaption").textContent; show.setAttribute("aria-label", name.textContent); v.poster = f.poster; v.muted = !!(window.FWSound && !window.FWSound.isOn()); v.src = f.currentSrc || f.src; at = window.scrollY; history.scrollRestoration = "manual"; show.showModal(); history.pushState({ film: true }, ""); v.focus(); var p = v.play(); if (p) p.catch(function () {}); }); });
     shut.addEventListener("click", function () { show.close(); });
     show.addEventListener("click", function (e) { if (e.target === show) show.close(); });
     show.addEventListener("close", function () { v.pause(); v.removeAttribute("src"); v.load(); if (history.state && history.state.film) history.back(); });
-    window.addEventListener("popstate", function () { if (show.open) show.close(); });
+    window.addEventListener("popstate", function () { if (show.open) show.close(); if (at !== null) { window.scrollTo({ top: at, behavior: "instant" }); at = null; history.scrollRestoration = "auto"; } });      /* the page stands where it stood, also where the scroll bar takes room */
   })();
 
   var row = document.querySelector("[data-light]"); if (!row) return;

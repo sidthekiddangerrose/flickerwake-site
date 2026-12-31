@@ -5,12 +5,15 @@
   var road = land.closest(".road"), ground = land.querySelector(".ground"), stops = Array.prototype.slice.call(land.querySelectorAll(".stop")), calm = window.matchMedia("(prefers-reduced-motion: reduce)"), mouse = window.matchMedia("(hover:hover) and (pointer:fine)"), now = null, aim = null, raf = 0, at = -1, back = 0;
   road.classList.add("has-road"); road.querySelector(".road-hint").hidden = false;
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-  var marks = stops.map(function (s, i) { var b = make("button", "mark"); b.type = "button"; b.appendChild(make("span", "", s.querySelector("h3").textContent)); b.addEventListener("click", function () { open(i, b); }); s.appendChild(b); return b; });
+  var marks = stops.map(function (s, i) { var b = make("button", "mark"); b.type = "button"; b.appendChild(make("span", "", s.querySelector("h3").textContent)); b.addEventListener("click", function (e) { var k = meant(i, e); open(k, marks[k]); }); s.appendChild(b); return b; });
   var torch = make("div", "torch"); torch.setAttribute("aria-hidden", "true"); land.appendChild(torch);
 
   /* the place: one frame for all of them */
   var place = make("div", "place"), still = make("img"), film = make("video"), words = make("div", "place-words"), told = make("div"), name = make("h3"), text = make("p"), acts = make("div", "place-acts"), prev = make("button", "", "Back"), next = make("button", "", "Follow the road"), shut = make("button", "", "To the map");
   place.setAttribute("role", "group"); still.alt = ""; film.muted = true; film.loop = true; film.playsInline = true; film.setAttribute("aria-hidden", "true"); [prev, next, shut].forEach(function (b) { b.type = "button"; acts.appendChild(b); }); told.appendChild(name); told.appendChild(text); told.setAttribute("aria-live", "polite"); words.appendChild(told); words.appendChild(acts); place.appendChild(still); place.appendChild(film); place.appendChild(words); land.appendChild(place); place.inert = true;
+  /* the press areas of two places may overlap at the rim on a phone: what lies closest to the finger opens (dot or name); keys and scripts mean the place itself */
+  function meant(i, e) { if (!e.detail) return i; var L = land.getBoundingClientRect(), best = 1e9, k = i; marks.forEach(function (m, j) { var n = m.querySelector("span").getBoundingClientRect(), s = spot(j), x = L.left + s.x, y = L.top + s.y;
+      [[n.left, n.top, n.right, n.bottom], [x - 7, y - 7, x + 7, y + 7]].forEach(function (r) { var d = Math.hypot(Math.max(r[0] - e.clientX, 0, e.clientX - r[2]), Math.max(r[1] - e.clientY, 0, e.clientY - r[3])); if (d < best) { best = d; k = j; } }); }); return k; }
   function spot(i) { var m = marks[i], x = 0, y = parseFloat(getComputedStyle(m).paddingTop) + 7 - m.offsetHeight / 2, e = m; while (e && e !== land) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x: x, y: y }; }
   function fill(i) {
     at = i; var k = stops[i].getAttribute("data-place"); name.textContent = stops[i].querySelector("h3").textContent; text.textContent = stops[i].querySelector("p").textContent; marks[i].classList.add("been"); prev.hidden = i === 0; next.hidden = i === stops.length - 1;

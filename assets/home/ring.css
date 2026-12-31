@@ -34,6 +34,7 @@
   .relics li{--ry:12%}.relics li:nth-child(1){--rx:28%}.relics li:nth-child(2){--rx:50%;--ry:7%}.relics li:nth-child(3){--rx:72%}
   .relic{font-size:1rem}.relic span:first-child{width:22vw}
 }
+@media (max-width:359px){.relic{font-size:.9375rem}.relics li:nth-child(1){--rx:29.5%}.relics li:nth-child(3){--rx:70.5%}}
 /* wide windows: the headline stays left of the first relic */
 @media (min-width:901px),(min-width:641px) and (max-height:520px) and (orientation:landscape){.has-rite .last-words h2{max-width:31vw}}
 /* a phone held sideways: words left, ring right, all on one screen */
