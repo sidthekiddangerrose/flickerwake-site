@@ -1,0 +1,21 @@
+/* Screenshots that open large inside the page. No script: the browser's own popover does it.
+   Older browsers keep the picture at its normal size. */
+.gallery .shot{position:relative;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
+.picture-open{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;touch-action:manipulation}
+.picture-open:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.picture-box{display:none}
+@supports selector(:popover-open){
+  .picture-open{cursor:zoom-in}
+  .gallery .picture-open:hover img{transform:scale(1.04)}
+  html:has(.picture-box:popover-open){overflow:hidden}
+  .picture-box:popover-open{display:block;position:fixed;inset:0;margin:auto;padding:0;border:0;overflow:visible;background:none;color:var(--text);
+    width:min(1600px,calc(100vw - 32px),calc((100vh - 150px)*16/9));width:min(1600px,calc(100vw - 32px),calc((100dvh - 150px)*16/9));height:fit-content;max-width:none;max-height:none}
+  .picture-box::backdrop{background:#0d0a0c}
+  .picture-beside{position:fixed;inset:0;z-index:-1;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:zoom-out}
+  .picture-box figure{margin:0}
+  .picture-box img{display:block;width:100%;height:auto}
+  .picture-box figcaption{margin-top:12px;text-align:center;font-size:1rem}
+  .picture-close{display:block;margin:0 0 12px auto;min-width:96px;min-height:48px;padding:0 20px;border:0;border-radius:4px;background:var(--ember);color:#1d0d03;font:650 1rem/1 var(--sans);cursor:pointer;touch-action:manipulation}
+  .picture-close:hover{background:var(--ember-hi)}
+  .picture-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
+}
