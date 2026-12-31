@@ -22,12 +22,31 @@
 .duel-call.guard{color:var(--ice)}
 .duel-call small{display:block;font-size:.62em;font-weight:500;color:#eadfce;margin-top:.15em}
 
+/* the damage: the better the blow, the larger the number */
+.duel-dmg{--up:-15cqi;position:absolute;left:50%;top:34%;font-size:clamp(1.7rem,5.6cqi,3.1rem);font-weight:700;line-height:1;color:#ffdca6;text-shadow:0 2px 3px #000,0 0 14px rgba(0,0,0,.9);pointer-events:none;animation:dmg 1.15s cubic-bezier(.2,.8,.3,1) both}
+.duel-dmg.weak{font-size:clamp(1.15rem,3.2cqi,1.8rem);font-weight:600;color:#b9ab9b;--up:-6cqi}
+.duel-dmg.strong{font-size:clamp(2.2rem,8cqi,4.4rem);color:#ffb95e}
+.duel-dmg.perfect{font-size:clamp(3rem,12cqi,6.6rem);color:#fff3d8;text-shadow:0 2px 4px #3a1200,0 0 18px #ff8a2a,0 0 44px rgba(255,110,20,.8)}
+.duel-dmg.boosted{color:#e4f3ff;text-shadow:0 2px 4px #03101f,0 0 18px #4aa8ff,0 0 40px rgba(60,150,255,.8)}
+.duel-dmg.you{top:54%;color:#ff6a50;font-size:clamp(2.2rem,7.500cqi,4rem);--up:-4cqi}
+.duel-dmg.less{font-size:clamp(1.6rem,5cqi,2.8rem)}
+@keyframes dmg{0%{opacity:0;transform:translate(-50%,-10%) scale(1.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}62%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(-50% + var(--up))) scale(.96)}}
+.sound{position:absolute;right:6px;top:6px;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;color:var(--text);background:rgba(13,10,12,.55);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sound[aria-pressed=true] .sound-off,.sound[aria-pressed=false] .sound-on{display:none}
+.sound[aria-pressed=false]{color:#a99c8c}
+@media (hover:hover){.sound:hover{background:rgba(13,10,12,.85)}}
+
 .duel-top{position:absolute;left:15%;right:15%;top:0;height:18%}
 .duel-name{position:absolute;left:0;right:0;top:27%;margin:0;font-size:clamp(1rem,3cqi,1.6rem);font-weight:600;line-height:1.1;color:var(--gold);letter-spacing:.04em;text-shadow:0 1px 3px #000}
 .duel-hp{position:absolute;height:3.1%;min-height:14px;background:#120709;border:1px solid rgba(0,0,0,.75);border-radius:5px;overflow:hidden;font-size:clamp(.72rem,1.75cqi,.95rem)}
 .duel-hp-wolf{left:3%;right:3%;top:73%;height:17%}
 .duel-hp-you{left:20%;right:20%;bottom:2.1%}
 .duel-fill{position:absolute;inset:0;transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.3,1);background:linear-gradient(90deg,#8f0a4c,#e23a7c 70%,#f59ac0)}
+/* what was just lost stays bright for a moment, then follows */
+.duel-lost{position:absolute;inset:0;transform-origin:0 50%;background:#fff1dc;transition:transform .5s .32s cubic-bezier(.5,0,.4,1)}
+.duel-hp-wolf .duel-fill{transition-duration:.16s}
+.duel-hp-you .duel-fill{transition-duration:.16s}
+.duel-hp-you .duel-lost{background:#c22a18}
 .duel-hp-you .duel-fill{background:linear-gradient(90deg,#c8692b,#f5a856)}
 .duel-num{position:absolute;inset:0;display:grid;place-items:center;color:#fff4e6;font-weight:600;line-height:1;text-shadow:0 1px 2px #000,0 0 3px #000}
 
@@ -67,4 +86,5 @@
   .duel-moves button{width:76px;font-size:1rem}
   .duel-hp-wolf{top:71%;height:19%}
 }
-@media (prefers-reduced-motion:reduce){.duel *{animation:none!important}.duel-films video,.duel-moves img{transition:none}}
+@keyframes dmgcalm{0%,75%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){.duel *:not(.duel-dmg){animation:none!important}.duel .duel-dmg{animation:dmgcalm 1.15s linear both}.duel-films video,.duel-moves img{transition:none}}

@@ -27,10 +27,12 @@
   {"@context":"https://schema.org","@type":"VideoGame","name":"Flickerwake","url":"https://store.steampowered.com/app/4447800/Flickerwake/","sameAs":"https://flickerwake.com/","description":"A classic RPG. One evening. A dark fantasy RPG with illustrated exploration, timing-based turn-based combat, rune crystals and a story about a mother's legacy.","genre":["Role-playing","Dark fantasy"],"gamePlatform":["Windows","macOS"],"applicationCategory":"Game","image":"https://flickerwake.com/assets/img/og-1231.jpg","publisher":{"@type":"Organization","name":"Emberfall Studios","legalName":"Rose Consulting LLC","url":"https://roseconsulting.app/"},"author":{"@type":"Organization","name":"Emberfall Studios"}}
   </script>
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/home/bar.css?v=1231a">
-  <link rel="stylesheet" href="/assets/home/page.css?v=1231a">
-  <script src="/assets/home/bar.js?v=1231a" defer></script>
-  <script src="/assets/home/page.js?v=1231a" defer></script>
+  <link rel="stylesheet" href="/assets/home/bar.css?v=1231b">
+  <link rel="stylesheet" href="/assets/home/page.css?v=1231b">
+  <script src="/assets/home/sound.js?v=1231b" defer></script>
+  <script src="/assets/home/hit.js?v=1231b" defer></script>
+  <script src="/assets/home/bar.js?v=1231b" defer></script>
+  <script src="/assets/home/page.js?v=1231b" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +45,7 @@
       <img class="first-haze" src="/assets/home/i/haze.webp" width="1500" height="620" alt="">
       <div class="first-words">
         <h1 id="name"><img src="/assets/home/i/logo-900.webp" width="900" height="251" alt="Flickerwake"></h1>
-        <p class="line">A classic RPG. One evening.</p>
+        <p class="line"><span>A classic RPG.</span> <span>One evening.</span></p>
         <p class="hook">Thirty years ago, his mother climbed the ridge and never came back.</p>
         <p class="date">March 4, 2027</p>
         <p class="acts"><a class="b b-fire" href="https://store.steampowered.com/app/4447800/Flickerwake/?utm_source=flickerwake.com&amp;utm_medium=website&amp;utm_campaign=demo27&amp;utm_content=hero" target="_blank" rel="noopener">Wishlist on Steam</a><span class="b b-lock"><svg viewBox="0 0 20 24" width="15" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 10V7a6 6 0 0 1 12 0v3h1.5A1.5 1.5 0 0 1 19 11.500v10A1.500 1.500 0 0 1 17.500 23h-15A1.500 1.500 0 0 1 1 21.500v-10A1.500 1.500 0 0 1 2.500 10H4Zm3 0h6V7a3 3 0 0 0-6 0v3Z"/></svg>Free demo coming soon</span></p>
@@ -88,28 +90,43 @@
       <img class="people-ring" src="/assets/home/i/ring.webp" srcset="/assets/home/i/ring-s.webp 800w, /assets/home/i/ring.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
       <div class="people-head">
         <h2 id="people-title">A dying world, still holding on</h2>
-        <p class="people-hint" hidden><span class="by-mouse">Shine your torch on a face.</span><span class="by-touch">Tap a face to light it.</span></p>
+        <p class="people-hint" hidden><span class="by-mouse">Shine your torch on a face to hear their story.</span><span class="by-touch">Tap a face to hear their story.</span></p>
       </div>
       <ul class="people-row" data-light>
         <li class="person alden">
-          <button type="button"><span class="person-pic"><img class="cold" src="/assets/home/p/alden.webp" srcset="/assets/home/p/alden-s.webp 800w, /assets/home/p/alden.webp 1318w" sizes="(max-width:760px) 110vw, 60vw" width="1318" height="1177" alt="" loading="lazy" decoding="async"><img class="warm" src="/assets/home/p/alden.webp" srcset="/assets/home/p/alden-s.webp 800w, /assets/home/p/alden.webp 1318w" sizes="(max-width:760px) 110vw, 60vw" width="1318" height="1177" alt="" loading="lazy" decoding="async"></span><span class="person-name">Alden</span></button>
-          <blockquote>“If it can burn again, maybe the others can. Every fire we lose takes more of the world with it.”</blockquote>
+          <button class="face" type="button"><span class="person-pic"><img class="cold" src="/assets/home/p/alden.webp" srcset="/assets/home/p/alden-s.webp 800w, /assets/home/p/alden.webp 1318w" sizes="(max-width:760px) 110vw, 60vw" width="1318" height="1177" alt="" loading="lazy" decoding="async"><img class="warm" src="/assets/home/p/alden.webp" srcset="/assets/home/p/alden-s.webp 800w, /assets/home/p/alden.webp 1318w" sizes="(max-width:760px) 110vw, 60vw" width="1318" height="1177" alt="" loading="lazy" decoding="async"></span><span class="person-name">Alden</span></button>
+          <p class="short">His mother climbed the ridge to bring the fire home and never came back. The keepers raised him. The last fire he knows is failing, and its keepers are gone. He means to relight the rings and stop Varos.</p>
+          <p class="said" hidden></p>
+          <p class="hear-row" hidden><button class="hear" type="button" data-lines="The keepers used to sit around fires like this one. Now it’s just me.|I’m going to relight the rings. What do you want?|I won’t stop until Varos has paid for what he’s done!" data-voice="/assets/home/v/alden-">Hear Alden</button></p>
+          <div class="long" id="story-alden" hidden><p>“I’ll be back.” “When?” “Soon.” She didn’t come back. The keepers raised Alden, moving from fire to fire, as the rings went cold one by one. He has gone from one dying settlement to the next, following whatever fires were left. Now he stands at the last ring he knows, and it is failing. If it can burn again, maybe the others can. He won’t stop until Varos has paid for what he’s done.</p><button class="shut" type="button">Close</button></div>
         </li>
         <li class="person sera">
-          <button type="button"><span class="person-pic"><img class="cold" src="/assets/home/p/sera.webp" srcset="/assets/home/p/sera-s.webp 800w, /assets/home/p/sera.webp 1326w" sizes="(max-width:760px) 110vw, 60vw" width="1326" height="1044" alt="" loading="lazy" decoding="async"><img class="warm" src="/assets/home/p/sera.webp" srcset="/assets/home/p/sera-s.webp 800w, /assets/home/p/sera.webp 1326w" sizes="(max-width:760px) 110vw, 60vw" width="1326" height="1044" alt="" loading="lazy" decoding="async"></span><span class="person-name">Sera, his mother</span></button>
-          <blockquote>“There are people waiting for me to bring the fire home. I’m not turning back.”</blockquote>
+          <button class="face" type="button"><span class="person-pic"><img class="cold" src="/assets/home/p/sera.webp" srcset="/assets/home/p/sera-s.webp 800w, /assets/home/p/sera.webp 1326w" sizes="(max-width:760px) 110vw, 60vw" width="1326" height="1044" alt="" loading="lazy" decoding="async"><img class="warm" src="/assets/home/p/sera.webp" srcset="/assets/home/p/sera-s.webp 800w, /assets/home/p/sera.webp 1326w" sizes="(max-width:760px) 110vw, 60vw" width="1326" height="1044" alt="" loading="lazy" decoding="async"></span><span class="person-name">Sera, his mother</span></button>
+          <p class="short">A warrior with a spear. The fires were dying, every camp and every ring, so she climbed the ridge alone to face Varos and bring the fire home. Her son asked when she’d be back. “Soon,” she said.</p>
+          <p class="said" hidden></p>
+          <p class="hear-row" hidden><button class="hear" type="button" data-lines="There are people waiting for me to bring the fire home. I’m not turning back.|Shut against what? The war is over.|Help me find another way!" data-voice="/assets/home/v/sera-">Hear Sera</button></p>
+          <div class="long" id="story-sera" hidden><p>The armies had already broken against Varos. Sera, Alden’s mother, still climbed his ridge, alone, with a spear. She told him the world was starving for the Flame he took. He told her to turn back while she still could. But there were people waiting for her to bring the fire home, and she wasn’t turning back. The rings had held the Spiral Lords once without starving anyone, she told him. There had to be a way back to that.</p><button class="shut" type="button">Close</button></div>
         </li>
         <li class="person varos">
-          <button type="button"><span class="person-pic"><img class="cold" src="/assets/home/p/varos.webp" srcset="/assets/home/p/varos-s.webp 800w, /assets/home/p/varos.webp 1439w" sizes="(max-width:760px) 110vw, 60vw" width="1439" height="819" alt="" loading="lazy" decoding="async"><img class="warm" src="/assets/home/p/varos.webp" srcset="/assets/home/p/varos-s.webp 800w, /assets/home/p/varos.webp 1439w" sizes="(max-width:760px) 110vw, 60vw" width="1439" height="819" alt="" loading="lazy" decoding="async"></span><span class="person-name">Varos of the Spirals</span></button>
-          <blockquote>“It had to be taken. What I hold, I hold shut.”</blockquote>
+          <button class="face" type="button"><span class="person-pic"><img class="cold" src="/assets/home/p/varos.webp" srcset="/assets/home/p/varos-s.webp 800w, /assets/home/p/varos.webp 1439w" sizes="(max-width:760px) 110vw, 60vw" width="1439" height="819" alt="" loading="lazy" decoding="async"><img class="warm" src="/assets/home/p/varos.webp" srcset="/assets/home/p/varos-s.webp 800w, /assets/home/p/varos.webp 1439w" sizes="(max-width:760px) 110vw, 60vw" width="1439" height="819" alt="" loading="lazy" decoding="async"></span><span class="person-name">Varos of the Spirals</span></button>
+          <p class="short">When war rose from beneath the old fires, Varos took their Flame into himself. It ended the war. He never gave the fire back, and the world began to starve. He says it had to be taken.</p>
+          <p class="said" hidden></p>
+          <p class="hear-row" hidden><button class="hear" type="button" data-lines="It had to be taken. What I hold, I hold shut.|Because I hold it. Open my hand, and what we fought comes back up out of the dark.|I know what it costs. I have counted every fire. Turn back while you still can." data-voice="/assets/home/v/varos-">Hear Varos</button></p>
+          <div class="long" id="story-varos" hidden><p>The ember-rings kept the world warm, and held shut what slept beneath it. When the old fires faltered and war rose from beneath them, Varos pulled the fires into himself. The runeforger lost his forge in that war, and says nobody else could have ended it. But camps went cold. Roads filled with ash. The dead learned to walk. Varos knows what it costs. Open his hand, he says, and what they fought comes back up out of the dark.</p><button class="shut" type="button">Close</button></div>
         </li>
         <li class="person runeforger">
-          <button type="button"><span class="person-pic"><img class="cold" src="/assets/home/p/runeforger.webp" srcset="/assets/home/p/runeforger-s.webp 800w, /assets/home/p/runeforger.webp 1124w" sizes="(max-width:760px) 110vw, 60vw" width="1124" height="709" alt="" loading="lazy" decoding="async"><img class="warm" src="/assets/home/p/runeforger.webp" srcset="/assets/home/p/runeforger-s.webp 800w, /assets/home/p/runeforger.webp 1124w" sizes="(max-width:760px) 110vw, 60vw" width="1124" height="709" alt="" loading="lazy" decoding="async"></span><span class="person-name">The Runeforger</span></button>
-          <blockquote>“I forge crystal runes for fighters. The wolves didn’t care.”</blockquote>
+          <button class="face" type="button"><span class="person-pic"><img class="cold" src="/assets/home/p/runeforger.webp" srcset="/assets/home/p/runeforger-s.webp 800w, /assets/home/p/runeforger.webp 1124w" sizes="(max-width:760px) 110vw, 60vw" width="1124" height="709" alt="" loading="lazy" decoding="async"><img class="warm" src="/assets/home/p/runeforger.webp" srcset="/assets/home/p/runeforger-s.webp 800w, /assets/home/p/runeforger.webp 1124w" sizes="(max-width:760px) 110vw, 60vw" width="1124" height="709" alt="" loading="lazy" decoding="async"></span><span class="person-name">The Runeforger</span></button>
+          <p class="short">He forges crystal runes for fighters. There used to be forge-houses full of people like him. The war burned his, and he ran with what he could carry. He can still do the work. He may be the last.</p>
+          <p class="said" hidden></p>
+          <p class="hear-row" hidden><button class="hear" type="button" data-lines="Either you’re brave or you haven’t thought it through. I’ve seen both get people killed.|Varos ended the war. I’ll give him that. It didn’t bring the hall back.|You move fast. Good. Just make sure you know what you’re swinging at." data-voice="/assets/home/v/runeforger-">Hear the Runeforger</button></p>
+          <div class="long" id="story-runeforger" hidden><p>His forge-house was a long hall, benches down both sides, everyone working at once. Then it burned. Whatever set the fire wanted his rune fragments, so he took the four he’d finished and ran. Varos ended that war. It didn’t bring the hall back. Alden finds him slumped against the cold stones of a dead camp, one hand pressed hard to his side. Wolves. They didn’t care what he does for fighters.</p><button class="shut" type="button">Close</button></div>
         </li>
         <li class="person alchemist">
-          <button type="button"><span class="person-pic"><img class="cold" src="/assets/home/p/alchemist.webp" srcset="/assets/home/p/alchemist-s.webp 784w, /assets/home/p/alchemist.webp 987w" sizes="(max-width:760px) 110vw, 60vw" width="987" height="1006" alt="" loading="lazy" decoding="async"><img class="warm" src="/assets/home/p/alchemist.webp" srcset="/assets/home/p/alchemist-s.webp 784w, /assets/home/p/alchemist.webp 987w" sizes="(max-width:760px) 110vw, 60vw" width="987" height="1006" alt="" loading="lazy" decoding="async"></span><span class="person-name">The Alchemist</span></button>
-          <blockquote>“Don’t overthink it. Overthinking is how vials crack.”</blockquote>
+          <button class="face" type="button"><span class="person-pic"><img class="cold" src="/assets/home/p/alchemist.webp" srcset="/assets/home/p/alchemist-s.webp 784w, /assets/home/p/alchemist.webp 987w" sizes="(max-width:760px) 110vw, 60vw" width="987" height="1006" alt="" loading="lazy" decoding="async"><img class="warm" src="/assets/home/p/alchemist.webp" srcset="/assets/home/p/alchemist-s.webp 784w, /assets/home/p/alchemist.webp 987w" sizes="(max-width:760px) 110vw, 60vw" width="987" height="1006" alt="" loading="lazy" decoding="async"></span><span class="person-name">The Alchemist</span></button>
+          <p class="short">The village is emptying, and she refused to leave. People here still get sick, and she is the one who treats them. Nothing grows right anymore. While she can still brew something useful, she stays.</p>
+          <p class="said" hidden></p>
+          <p class="hear-row" hidden><button class="hear" type="button" data-lines="You’re standing very still. Either thinking or poisoned. I’m guessing thinking.|I counted the people left in this village this morning. It went faster than last week.|I’ve brewed for people who went up to the ridge. None came back to tell me if it helped." data-voice="/assets/home/v/alchemist-">Hear the Alchemist</button></p>
+          <div class="long" id="story-alchemist" hidden><p>Her shack’s lamp is the only working light in the village. It stays lit. When the rings burned properly, wounds healed clean. Now the fires are dying, and her potions have to work harder to do less. She has brewed for people who went up to the ridge. None came back to tell her if it helped. The day she can’t brew anything useful, she’ll go. Not yet.</p><button class="shut" type="button">Close</button></div>
         </li>
       </ul>
     </section>

@@ -16,7 +16,7 @@ h1,h2,p,ul,blockquote{margin:0;padding:0}
 .b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font:600 1.1rem/1.1 var(--serif);text-decoration:none;border-radius:3px}
 .b-fire{color:#241003;background:linear-gradient(180deg,#ffc676,#ee8a34 62%,#d9691f);box-shadow:0 0 34px rgba(255,140,50,.28)}
 .b-lock{color:var(--moon);background:rgba(6,16,23,.62);box-shadow:inset 0 0 0 1px rgba(169,196,210,.36);cursor:default}
-.stay{transition:opacity .3s,visibility .3s;position:fixed;right:var(--side);top:18px;z-index:10;padding:9px 16px;font-size:1rem;line-height:1.2;color:var(--bone);text-decoration:none;background:rgba(6,16,23,.9);border-radius:3px;box-shadow:inset 0 0 0 1px rgba(243,232,216,.3)}
+.stay{transition:opacity .3s,visibility .3s;position:fixed;right:var(--side);top:18px;z-index:10;padding:9px 16px;font-size:1rem;line-height:1.2;color:var(--bone);text-decoration:none;background:#061017;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(243,232,216,.3)}
 .stay.off{opacity:0;visibility:hidden}
 @media (hover:hover){.b-fire:hover{background:linear-gradient(180deg,#ffd694,#f79a45 62%,#e2752a)}.stay:hover{color:#241003;background:var(--flame)}}
 
@@ -42,7 +42,7 @@ h1,h2,p,ul,blockquote{margin:0;padding:0}
 .first .duel-say{min-height:3em;margin-top:12px;text-shadow:0 1px 8px var(--night)}
 
 /* the people: cold until the light reaches them */
-.people{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(56px,8vh,110px);background:var(--night)}
+.people{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(44px,6vh,90px);background:var(--night)}
 .people-ring{position:absolute;inset:0;width:100%;height:88%;object-fit:cover;object-position:50% 40%;z-index:-2;opacity:.62}
 .people::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--night),rgba(10,23,32,.15) 26%,rgba(10,23,32,.35) 56%,var(--night) 78%)}
 .people-head{padding:0 var(--side)}
@@ -50,25 +50,55 @@ h1,h2,p,ul,blockquote{margin:0;padding:0}
 .people-hint{margin-top:.7em;color:var(--moon);font-size:1.15rem}
 .by-touch{display:none}
 @media (hover:none){.by-touch{display:inline}.by-mouse{display:none}}
-.people-row{--u:max(7px,min(1vw,(100svh - 385px)/37));--tall:calc(37*var(--u));position:relative;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:clamp(8px,3vh,40px)}
+.people-row{--u:max(7px,min(1vw,(100svh - 402px)/37));--tall:calc(37*var(--u));position:relative;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:0}
 .glow{position:absolute;left:0;top:0;width:52vw;height:52vw;margin:-26vw 0 0 -26vw;border-radius:50%;background:radial-gradient(circle,rgba(255,150,64,.36),rgba(230,100,30,.13) 42%,transparent 68%);mix-blend-mode:screen;pointer-events:none;z-index:0}
 .person{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
-.person button{width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.person button:focus-visible{outline:none}
-.person button:focus-visible .person-name{outline:2px solid var(--flame);outline-offset:6px}
+.face{width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.face:focus-visible{outline:none}
+.face:focus-visible .person-name{outline:2px solid var(--flame);outline-offset:6px}
 /* the layer number sits on the picture, not on the person: then the dark edge (4) covers all pictures and the names and quotes (5) stand above it */
 .people-row::after{content:"";position:absolute;z-index:4;left:0;right:0;top:calc(var(--tall)*.7);bottom:0;background:linear-gradient(180deg,rgba(10,23,32,0),rgba(10,23,32,.55) calc(var(--tall)*.13),var(--night) calc(var(--tall)*.29));pointer-events:none}
 .person-pic{position:relative;z-index:var(--layer);display:block;height:var(--tall);pointer-events:none}
 .person-pic img{position:absolute;bottom:0;left:50%;width:var(--w);max-width:none;transform:translateX(var(--head))}
 .alden{--w:calc(39*var(--u));--head:-64%;--layer:3}.sera{--w:calc(36*var(--u));--head:-60%;--layer:2}.varos{--w:calc(62*var(--u));--head:-56%;--layer:1}.runeforger{--w:calc(45*var(--u));--head:-62.500%;--layer:2}.alchemist{--w:calc(33*var(--u));--head:-51%;--layer:3}
-.person-name{position:relative;z-index:5;display:inline-block;margin-top:14px;font-size:clamp(1.15rem,1.750vw,1.65rem);line-height:1.15;color:var(--moon);transition:color .4s}
-.person blockquote{position:relative;z-index:5;width:min(100% - 28px,21em);min-height:8.4em;margin-top:.6em;font-size:clamp(1rem,1.180vw,1.16rem);line-height:1.45;text-align:center;text-wrap:balance}
+.person-name{position:relative;z-index:5;display:inline-block;margin-top:14px;font-size:clamp(1.15rem,1.750vw,1.65rem);line-height:1.15;color:var(--moon)}
+/* under the name: the short story of the one in the light. It may be wider than the column, because only one stands there at a time */
+.short,.said{position:relative;z-index:5;width:min(29em,58vw);margin-top:.55em;font-size:clamp(1.0625rem,1.300vw,1.28rem);line-height:1.45;text-align:center;text-wrap:pretty}
+/* the two at the ends stand along the margins of the page, name and words alike */
+.alden .short,.alden .said{align-self:flex-start;margin-left:var(--side);text-align:left}.alden .person-name{margin-left:var(--side)}.alden .face{text-align:left}
+.alchemist .short,.alchemist .said{align-self:flex-end;margin-right:var(--side);text-align:right}.alchemist .person-name{margin-right:var(--side)}.alchemist .face{text-align:right}
+.said{color:#ffd9a6;font-size:clamp(1.2rem,1.650vw,1.6rem);line-height:1.35;text-wrap:balance}
+.said.in{animation:said .5s both}
+@keyframes said{from{opacity:0}}
+.hear-row{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:.7em}
+.alden .hear-row{align-self:flex-start;margin-left:var(--side)}.alchemist .hear-row{align-self:flex-end;margin-right:var(--side)}
+.hear,.shut{min-height:44px;padding:0 18px;border:0;border-radius:3px;font:600 1.0625rem/1.2 var(--serif);color:var(--bone);background:rgba(6,16,23,.75);box-shadow:inset 0 0 0 1px rgba(255,180,92,.55);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.people .sound{position:static;color:var(--moon);background:none}
+@media (hover:hover){.hear:hover,.shut:hover{color:#241003;background:var(--flame)}.people .sound:hover{color:var(--bone)}}
+/* beside the one who tells: the longer story, over the others, who step back into the dark */
+.long{position:absolute;z-index:6;top:calc(var(--tall)*.1);left:100%;width:200%;padding:clamp(20px,2.600vw,42px) clamp(18px,2vw,34px);text-align:left;pointer-events:none}
+.long::before{content:"";position:absolute;inset:-8% -9%;z-index:-1;background:radial-gradient(closest-side,rgba(8,19,27,.95) 55%,rgba(8,19,27,.78) 76%,transparent);pointer-events:none}
+.runeforger .long,.alchemist .long{left:auto;right:100%}.varos .long{padding-right:var(--side)}
+.long p{max-width:31em;font-size:clamp(1.0625rem,1.350vw,1.36rem);line-height:1.56;text-wrap:pretty}
+/* the story lets the pointer through, so that the next face can be chosen without closing it */
+.shut{margin-top:1.1em;pointer-events:auto}
+.person img,.person-name{transition:filter .4s,color .4s,--r .7s cubic-bezier(.2,.7,.2,1)}
+.telling .person:not(.tells) img{filter:grayscale(.8) brightness(.15) sepia(.35) hue-rotate(165deg) saturate(1.500)}
+.telling .person:not(.tells) .person-name{color:#5d7480}
+/* the torch: 14 pictures of the flame from the game's own film, the flame stands where the pointer is */
+.torch{position:absolute;left:-29px;top:-75px;transform-origin:29px 75px;z-index:7;width:56px;height:199px;background:url(p/torch.webp) 0 0/1400% 100% no-repeat;opacity:0;pointer-events:none;animation:torch 1s steps(14) infinite;transition:opacity .15s}
+.holds .torch{opacity:1}.telling .torch{opacity:0;transition:none}
+@keyframes torch{to{background-position:107.692% 0}}
+.holds:not(:has(.telling)),.holds .people-row:not(.telling) .face{cursor:none}
+.has-light .glow{animation:glow 2.900s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:1}22%{opacity:.88}41%{opacity:.98}63%{opacity:.84}80%{opacity:.95}}
 .has-light .cold{filter:grayscale(.75) brightness(.4) sepia(.35) hue-rotate(165deg) saturate(1.5)}
-.has-light .warm{--r:17vw;-webkit-mask-image:radial-gradient(circle var(--r) at var(--x,-999px) var(--y,0),#000 20%,rgba(0,0,0,.55) 55%,transparent);mask-image:radial-gradient(circle var(--r) at var(--x,-999px) var(--y,0),#000 20%,rgba(0,0,0,.55) 55%,transparent);transition:--r .7s cubic-bezier(.2,.7,.2,1)}
+.has-light .warm{--r:17vw;-webkit-mask-image:radial-gradient(circle var(--r) at var(--x,-999px) var(--y,0),#000 20%,rgba(0,0,0,.55) 55%,transparent);mask-image:radial-gradient(circle var(--r) at var(--x,-999px) var(--y,0),#000 20%,rgba(0,0,0,.55) 55%,transparent)}
 .has-light .lit .warm{--r:62vw}
 .has-light .lit .person-name{color:var(--flame)}
-.has-light blockquote{opacity:0;transition:opacity .25s}
-.has-light .lit blockquote{opacity:1;transition:opacity .5s .12s}
+.has-light .short,.has-light .hear-row{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.has-light .lit .short,.has-light .lit .hear-row{opacity:1;visibility:visible;transition:opacity .45s .1s,visibility 0s}
+.people-row{padding-bottom:20px}.person{min-height:calc(var(--tall) + 15.500rem)}
 
 /* trailer and fights: they open over the page and close again */
 .films{padding:clamp(56px,10vh,120px) var(--side) clamp(40px,8vh,90px);background:linear-gradient(180deg,var(--night),var(--deep) 30%,var(--deep) 70%,var(--night))}
@@ -118,7 +148,8 @@ html:has(.show[open]){overflow:hidden}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;padding:26px var(--side) 34px;background:var(--deep);color:var(--moon);font-size:1rem}
 .foot a{color:inherit}.foot-links{display:flex;flex-wrap:wrap;gap:4px 24px}.fine{flex-basis:100%;font-size:.92rem;line-height:1.5}
 
-@media (max-width:900px){
+.line span,.person .hear{white-space:nowrap}      /* it breaks after the first sentence or not at all */
+@media (max-width:900px),(max-height:520px) and (orientation:landscape){
   .films-row{grid-template-columns:repeat(3,minmax(0,1fr))}
   .film-big{grid-column:1/-1;grid-row:auto}
   .first{display:flex;flex-direction:column;align-items:center;min-height:0;padding:0 0 8px;text-align:center}
@@ -137,6 +168,14 @@ html:has(.show[open]){overflow:hidden}
   .last-ring{height:min(128vw,900px);object-position:50% 100%}
   .last::before{background:linear-gradient(180deg,var(--night),transparent 90px,transparent min(84vw,600px),var(--night) min(127vw,890px))}
 }
+/* a phone held sideways: the fight as high as the window */
+@media (min-width:641px) and (max-height:520px) and (orientation:landscape){.first .duel{padding-top:24px}.first .duel-box{width:min(100%,calc((100svh - 14px)*1.243))}.first .duel-end:not([hidden])~.duel-moves{visibility:hidden}.first .duel-end-b{flex-wrap:nowrap;gap:8px}.first .duel-end-b .btn{padding:0 10px;font-size:.95rem;white-space:nowrap}}
+/* a tablet: no room beside the person, so the longer story stands below the words, across the page */
+@media (min-width:761px) and (max-width:1100px){
+  .long,.runeforger .long,.alchemist .long,.varos .long{position:static;align-self:flex-start;width:500%;padding:22px var(--side) 0}.long::before{display:none}.long p{max-width:42em;margin:0 auto;font-size:1.15rem}.shut{display:block;margin:1em auto 0}
+  .sera .long{margin-left:-100%}.varos .long{margin-left:-200%}.runeforger .long{margin-left:-300%}.alchemist .long{margin-left:-400%}
+  .hear{white-space:nowrap}
+}
 @media (max-width:760px){
   .play,.maker{display:block}.play-how{margin-top:44px}.maker h2{margin-bottom:.7em}
   .film-big video{height:auto}.films-row{display:block}.film{margin-bottom:14px}.film-big{margin:0 calc(var(--side)*-1) 14px}
@@ -148,9 +187,16 @@ html:has(.show[open]){overflow:hidden}
   .alden{--w:104vw;--tall:94vw;margin-top:0}.sera{--w:108vw;--tall:86vw}.varos{--w:182vw;--tall:105vw}.runeforger{--w:130vw;--tall:83vw}.alchemist{--w:94vw;--tall:97vw}
   .person-pic{-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%);width:100vw}
   .person-name{margin-top:4px;font-size:1.7rem}
-  .person blockquote{min-height:0;font-size:1.12rem;margin-top:.4em}
-  .has-light blockquote{opacity:.45}
+  .person{min-height:0}
+  .person .face{text-align:center}.person .person-name{margin-left:0;margin-right:0}
+  .person .short,.person .said,.person .hear-row{text-align:center;align-self:center;width:min(100% - 2*var(--side),25em);margin:.45em 0 0;font-size:1.12rem}
+  .person .said{font-size:1.35rem}.person .hear-row{margin-top:.8em}
+  .has-light .short,.has-light .hear-row{opacity:.5;visibility:visible}
+  .long,.runeforger .long,.alchemist .long{position:static;width:100%;padding:18px var(--side) 0}.long::before{display:none}.long p{font-size:1.12rem;max-width:none}
+  .shut{display:block;margin:1em auto 0}
+  .telling .person:not(.tells) .warm{filter:none}.telling .person:not(.tells) .person-name{color:var(--moon)}
+  .telling .person:not(.tells) .cold{filter:grayscale(.75) brightness(.4) sepia(.35) hue-rotate(165deg) saturate(1.5)}
   .has-light .warm{--r:52vw}.has-light .lit .warm{--r:210vw}
   .glow{width:150vw;height:150vw;margin:-75vw 0 0 -75vw}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.has-light .warm,.person-name,.has-light blockquote,.has-light .lit blockquote,.stay{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.has-light .warm,.person-name,.has-light .short,.has-light .lit .short,.has-light .hear-row,.has-light .lit .hear-row,.torch,.stay{transition:none}.torch,.has-light .glow,.said.in{animation:none}}
