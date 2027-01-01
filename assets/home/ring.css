@@ -25,7 +25,7 @@
 .near .rite-box.call .relic span:first-child::after{animation:relic-call 1.9s ease-in-out infinite alternate}.relics li:nth-child(2) .relic span:first-child::after{animation-delay:-.65s!important}.relics li:nth-child(3) .relic span:first-child::after{animation-delay:-1.3s!important}
 @keyframes relic-call{from{opacity:.22}to{opacity:.95}}
 .relic.gone span:first-child::after{animation:none!important;opacity:0}
-.relic{--pic:none}.near .rite-runes{background-image:url(i/runes.webp)}.near .relic.fang{--pic:url(i/relic-fang-lit-1231.webp)}.near .relic.sigil{--pic:url(i/relic-sigil.webp)}.near .relic.feather{--pic:url(i/relic-feather-lit.webp)}      /* loaded only when the ring comes near, so that the fight above is ready sooner */
+.relic{--pic:none}.near .rite-runes{background-image:url(i/runes.webp)}.near .relic.fang{--pic:url(i/relic-fang-lit-0101b.webp)}.near .relic.sigil{--pic:url(i/relic-sigil.webp)}.near .relic.feather{--pic:url(i/relic-feather-lit.webp)}      /* loaded only when the ring comes near, so that the fight above is ready sooner */
 .relic:focus-visible{outline:none}.relic:focus-visible span:first-child{outline:3px solid var(--flame);outline-offset:4px}
 @media (hover:hover){.relic:hover span:first-child{transform:scale(1.07);box-shadow:0 0 0 1px rgba(255,180,92,.7),0 0 54px 12px rgba(255,150,60,.42),inset 0 0 12px 2px #050b10}.relic:hover{color:var(--flame)}}
 .relic.gone{pointer-events:none}.relic.gone span:last-child{opacity:0;transition:opacity .15s}
