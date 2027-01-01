@@ -24,7 +24,7 @@
 .duel-call small{display:block;font-size:.62em;font-weight:500;color:#eadfce;margin-top:.15em}
 
 /* the damage: the better the blow, the larger the number */
-.duel-dmg{--up:-15cqi;position:absolute;left:50%;top:34%;font-size:clamp(1.7rem,5.6cqi,3.1rem);font-weight:700;line-height:1;color:#ffdca6;text-shadow:0 2px 3px #000,0 0 14px rgba(0,0,0,.9);pointer-events:none;animation:dmg 1.15s cubic-bezier(.2,.8,.3,1) both}
+.duel-dmg{--up:-10.5cqi;position:absolute;left:50%;top:34%;font-size:clamp(1.7rem,5.6cqi,3.1rem);font-weight:700;line-height:1;color:#ffdca6;text-shadow:0 2px 3px #000,0 0 14px rgba(0,0,0,.9);pointer-events:none;animation:dmg 1.15s cubic-bezier(.2,.8,.3,1) both}
 .duel-dmg.weak{font-size:clamp(1.15rem,3.2cqi,1.8rem);font-weight:600;color:#b9ab9b;--up:-6cqi}
 .duel-dmg.strong{font-size:clamp(2.2rem,8cqi,4.4rem);color:#ffb95e}
 .duel-dmg.perfect{font-size:clamp(3rem,12cqi,6.6rem);color:#fff3d8;text-shadow:0 2px 4px #3a1200,0 0 18px #ff8a2a,0 0 44px rgba(255,110,20,.8)}

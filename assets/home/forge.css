@@ -1,0 +1,164 @@
+/* Rodric's forge: four crystals on his bench. Drawn in units of the scene: wide, 1u = 1/900 of its height; upright, 1q = 1/390 of its width.
+   Every layer is a direct child of the scene without a stacking context in between: the light (mix-blend-mode) has to reach the film below it. So no transform, opacity, filter or z-index on .forge-scene, .forge-crystals, its li or button. */
+.forge{position:relative;background:var(--night);overflow:hidden;overflow:clip}
+.forge-stage{position:relative;isolation:isolate;margin:0 auto;overflow:hidden}
+.forge-scene span,.forge-fight,.forge-mist{pointer-events:none}
+.forge-pic,.forge-smoke,.forge-shade,.forge-light,.forge-bench,.forge-pool,.forge-fade,.forge-haze,.forge-fire,.forge-sparks{position:absolute}
+.forge-pic{aspect-ratio:1928/1076}
+.forge-pic img,.forge-pic video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.forge-pic video{opacity:0;transition:opacity .4s}.forge-pic video.on{opacity:1}
+.forge-crystals{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.forge-crystals li{position:absolute;width:0;height:0}
+.forge-crystals button{position:absolute;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.forge-crystals button:focus-visible{outline:3px solid var(--flame);outline-offset:-3px;border-radius:6px}
+
+/* the numbers of each crystal: place, width by height, how far it leans, its light on things (blend) and in the air (glow) */
+.forge .ember{--from-right:655;--from-left:52;--k:.4811;--ph:94;--on:119,75,24;--wood:191,149,68;--air:255,120,31;--beat:5.6s}
+.forge .warden{--from-right:497;--from-left:144;--k:.8184;--ph:86;--on:19,76,68;--wood:83,183,174;--air:41,217,184;--beat:6.7s}
+.forge .focus{--from-right:329;--from-left:236;--k:.533;--ph:96;--on:28,66,85;--wood:109,173,191;--air:64,178,255;--beat:6.1s}
+.forge .razor{--from-right:179;--from-left:322;--k:.8113;--ph:88;--on:85,25,29;--wood:191,101,112;--air:255,56,66;--beat:7.3s;--lean:.1;--gl:.68}
+
+/* the light of a crystal on arm, wall and table: a blend that multiplies, so that dark stays dark and the painting stays painted */
+.forge-light{mix-blend-mode:color-dodge;opacity:0;transition:opacity .7s;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(var(--on),1),rgba(var(--on),.96) 9%,rgba(var(--on),.85) 18%,rgba(var(--on),.53) 36%,rgba(var(--on),.24) 55%,rgba(var(--on),.08) 73%,rgba(var(--on),0))}
+.forge-pool{mix-blend-mode:color-dodge;opacity:.383;transition:opacity .7s;width:calc(var(--c)*var(--k)*3.26);height:calc(var(--c)*.88);transform:translate(-48%,-50%);background:radial-gradient(closest-side,rgba(var(--wood),1),rgba(var(--wood),.92) 11%,rgba(var(--wood),.73) 24%,rgba(var(--wood),.43) 41%,rgba(var(--wood),.19) 59%,rgba(var(--wood),.06) 78%,rgba(var(--wood),0))}
+.forge-ground{position:absolute;left:50%;width:calc(var(--c)*2.4);height:calc(var(--c)*.62);margin-left:calc(var(--c)*-1.2 - var(--shift,0px));background:0 0/100% 100% no-repeat;transform-origin:50% 23%;transition:opacity .6s,scale .6s}
+.forge-crystals img{position:absolute;left:50%;height:var(--c);width:calc(var(--c)*var(--k));max-width:none;margin-left:calc(var(--c)*var(--k)*(var(--lean,0) - .5) - var(--shift,0px));transition:translate .6s cubic-bezier(.2,.8,.25,1),filter .6s}
+.forge-glow{position:absolute;left:50%;width:calc(var(--c)*var(--k)*4.2);height:calc(var(--c)*2.4);margin-left:calc(var(--c)*var(--k)*-2.1 - var(--shift,0px));mix-blend-mode:screen;opacity:0;transition:opacity .7s;background:radial-gradient(closest-side,rgba(var(--air),.42),rgba(var(--air),.36) 18%,rgba(var(--air),.22) 36%,rgba(var(--air),.1) 55%,rgba(var(--air),.03) 74%,rgba(var(--air),0))}
+.ember .forge-ground{background-image:url(f/ember-ground.webp)}.warden .forge-ground{background-image:url(f/warden-ground.webp)}.focus .forge-ground{background-image:url(f/focus-ground.webp)}.razor .forge-ground{background-image:url(f/razor-ground.webp)}
+.forge-label{position:absolute;left:50%;width:14em;margin-left:calc(-7em - var(--shift,0px));text-align:center;line-height:1;color:var(--bone);text-shadow:0 0 .35em rgba(5,10,14,.95),0 0 .8em rgba(5,10,14,.8);transition:color .4s}
+.forge-haze{background:url(f/haze.webp) 0 0/100% 100% no-repeat}
+.forge-smoke{background:url(f/smoke.webp) 0 0/100% 100% no-repeat}
+
+/* near = under the pointer or reached by the keyboard; chosen = it hangs in the air and lights the room */
+.forge[data-near=ember] .forge-light.ember,.forge[data-near=warden] .forge-light.warden,.forge[data-near=focus] .forge-light.focus,.forge[data-near=razor] .forge-light.razor{opacity:.45}
+.forge[data-near=ember] .forge-pool.ember,.forge[data-near=warden] .forge-pool.warden,.forge[data-near=focus] .forge-pool.focus,.forge[data-near=razor] .forge-pool.razor{opacity:.7}
+.forge[data-near=ember] .ember img,.forge[data-near=warden] .warden img,.forge[data-near=focus] .focus img,.forge[data-near=razor] .razor img{translate:0 -8%;filter:brightness(1.08)}
+.forge[data-near=ember] .ember .forge-ground,.forge[data-near=warden] .warden .forge-ground,.forge[data-near=focus] .focus .forge-ground,.forge[data-near=razor] .razor .forge-ground{opacity:.75;scale:1.06 1}
+.forge[data-near=ember] .ember .forge-glow,.forge[data-near=warden] .warden .forge-glow,.forge[data-near=focus] .focus .forge-glow,.forge[data-near=razor] .razor .forge-glow{opacity:.45}
+.forge[data-chosen] .forge-pool{opacity:.127}
+.forge[data-chosen] .forge-crystals img{filter:brightness(.7) saturate(.88)}
+.forge[data-chosen] .forge-label{color:var(--moon)}
+.forge[data-chosen=ember] .forge-light.ember,.forge[data-chosen=warden] .forge-light.warden,.forge[data-chosen=focus] .forge-light.focus,.forge[data-chosen=razor] .forge-light.razor{opacity:1}
+.forge[data-chosen=ember] .forge-pool.ember,.forge[data-chosen=warden] .forge-pool.warden,.forge[data-chosen=focus] .forge-pool.focus,.forge[data-chosen=razor] .forge-pool.razor{opacity:1}
+.forge[data-chosen=ember] .ember img,.forge[data-chosen=warden] .warden img,.forge[data-chosen=focus] .focus img,.forge[data-chosen=razor] .razor img{translate:0 -19%;filter:brightness(1.12)}
+.forge[data-chosen=ember] .ember .forge-ground,.forge[data-chosen=warden] .warden .forge-ground,.forge[data-chosen=focus] .focus .forge-ground,.forge[data-chosen=razor] .razor .forge-ground{opacity:.5;scale:1.16 1.05}
+.forge[data-chosen=ember] .ember .forge-glow,.forge[data-chosen=warden] .warden .forge-glow,.forge[data-chosen=focus] .focus .forge-glow,.forge[data-chosen=razor] .razor .forge-glow{opacity:var(--gl,1)}
+.forge[data-chosen=ember] .ember .forge-label,.forge[data-chosen=warden] .warden .forge-label,.forge[data-chosen=focus] .focus .forge-label,.forge[data-chosen=razor] .razor .forge-label{color:var(--flame)}
+
+/* life at rest; only while the forge is on the screen and films may run (class "moves", forge.js) */
+.moves .forge-crystals img{animation:forge-float var(--beat) ease-in-out infinite alternate}
+.moves .forge-ground{animation:forge-shadow var(--beat) ease-in-out infinite alternate}
+.moves .forge-haze{animation:forge-drift 15s ease-in-out infinite alternate}
+.moves .forge-fire{animation:forge-fire 4.3s ease-in-out infinite}
+.moves .forge-sparks i{animation:forge-spark var(--t) linear var(--d) infinite}
+@keyframes forge-float{from{transform:translateY(-.8%)}to{transform:translateY(-3.8%)}}
+@keyframes forge-shadow{from{transform:none}to{transform:scale(1.07,1.02)}}
+@keyframes forge-drift{from{transform:translateX(0)}to{transform:translateX(2.4%)}}
+@keyframes forge-fire{0%,100%{opacity:.3}17%{opacity:.62}31%{opacity:.4}52%{opacity:.8}68%{opacity:.46}84%{opacity:.66}}
+@keyframes forge-spark{0%{opacity:0;transform:none}12%{opacity:.9}60%{opacity:.7}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.forge-fire{left:-9%;top:32%;width:27%;height:62%;opacity:.3;mix-blend-mode:color-dodge;background:radial-gradient(closest-side,rgba(98,54,16,.9),rgba(98,54,16,.4) 45%,rgba(98,54,16,0))}
+.forge-sparks{inset:0}.forge-sparks i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffcf85;box-shadow:0 0 6px 1px rgba(255,115,30,.8);opacity:0}
+
+/* the fight in the smoke: no frame; its edge sinks into the dark */
+.forge-fight{position:absolute;-webkit-mask:url(f/fight-mask.webp) 0 0/100% 100% no-repeat;mask:url(f/fight-mask.webp) 0 0/100% 100% no-repeat}
+.forge-fight::after{content:"";position:absolute;inset:0;background:url(f/fight-edge.webp) 0 0/100% 100% no-repeat}
+.forge-mist{position:absolute;background:url(f/fight-mist.webp) 0 0/100% 100% no-repeat}
+.forge-clip{position:absolute;inset:0;opacity:0;transition:opacity .35s}.forge-clip.on{opacity:1}
+.forge-clip img,.forge-clip video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.forge-clip video{opacity:0}.forge-clip video.on{opacity:1}
+.forge h2{margin:0;font-weight:500;color:var(--bone);text-wrap:balance}
+.forge-name{margin:0;font-weight:500}.forge-n,.forge-cue{color:var(--flame)}.forge-lore,.forge-style,.forge-said{color:#dbe5ea}
+.forge .sound{position:static;color:var(--moon);background:none}@media (hover:hover){.forge .sound:hover{color:var(--bone)}}
+.forge-acts{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.forge-told[hidden],.forge-list[hidden],.forge-cue[hidden]{display:none}
+.forge-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;margin:0;padding:10px var(--side) 50px}
+.forge-list dt{color:var(--flame);font-size:1.5rem}.forge-list dd{margin:.3em 0 0}
+
+/* ---------- wide: Rodric at the left, words above the bench at the right ---------- */
+@media (min-width:901px),(min-width:641px) and (min-aspect-ratio:1001/1000){
+  .forge-stage{--h:min(max(100svh,35rem),1300px,calc(100vw/1.25));--u:calc(var(--h)/900);--c:calc(204*var(--u));--m:calc(100% - 365*var(--u));--fy:max(calc(88*var(--u)),calc(36*var(--u) + 2.255rem));--fh:calc(508*var(--u) - var(--fy));--fw:calc(var(--fh)*1.17);--dim:clamp(0px,calc((100vw - 2.15*var(--h))*999),calc(170*var(--u)));height:var(--h);width:min(100%,calc(var(--h)*2.15))}
+  .forge-scene{position:absolute;inset:0}
+  .forge-pic{top:0;height:100%;left:min(0px,calc(100% - 1530*var(--u)))}
+  .forge-smoke{top:0;bottom:0;right:0;left:calc(min(0px,100% - 1530*var(--u)) + 1160*var(--u));-webkit-mask-image:linear-gradient(90deg,transparent,#000 calc(150*var(--u)));mask-image:linear-gradient(90deg,transparent,#000 calc(150*var(--u)))}
+  .forge-shade{top:0;right:0;left:calc(100% - 840*var(--u));height:calc(760*var(--u));background:linear-gradient(90deg,rgba(5,11,16,0),rgba(5,11,16,.62) calc(330*var(--u)));-webkit-mask-image:linear-gradient(#000 calc(340*var(--u)),transparent);mask-image:linear-gradient(#000 calc(340*var(--u)),transparent)}
+  .forge-light{left:calc(.35*(100% - var(--from-right)*var(--u)) + .65*(740*var(--u) + min(0px,100% - 1530*var(--u))));top:calc(650*var(--u));width:calc(1276*var(--u));height:calc(1320*var(--u))}
+  .forge-bench{right:0;bottom:0;width:calc(960*var(--u));height:calc(250*var(--u));background:url(f/bench-wide.webp) 0 0/100% 100% no-repeat}
+  .forge-pool{left:calc(100% - var(--from-right)*var(--u));top:calc(812*var(--u) + var(--c)*.015)}
+  .forge-crystals li{left:calc(100% - var(--from-right)*var(--u));bottom:calc(88*var(--u))}
+  .forge-crystals button{left:calc(-74*var(--u) + var(--shift,0px));width:calc(148*var(--u));top:calc(-222*var(--u));height:calc(304*var(--u))}
+  .forge .razor{--shift:calc(18*var(--u))}      /* it leans to the right: its button moves with it, the stone stays where it stands */
+  .forge-ground{top:calc(222*var(--u) - var(--c)*.14)}
+  .forge-crystals img{top:calc(222*var(--u) - var(--c)*.955)}
+  .forge-glow{top:calc(222*var(--u) - var(--c)*1.94)}
+  .forge-label{bottom:calc(17*var(--u) - .22em);font-size:max(calc(20.5*var(--u)),1.05rem)}
+  .forge-haze{right:0;bottom:calc(92*var(--u));width:calc(820*var(--u));height:calc(204*var(--u))}
+  .forge-fade{inset:0;background:linear-gradient(var(--night),rgba(10,23,32,0) calc(26*var(--u))),linear-gradient(0deg,rgba(10,23,32,.9),rgba(10,23,32,0) calc(32*var(--u))),linear-gradient(90deg,var(--night),rgba(10,23,32,0) var(--dim)),linear-gradient(270deg,var(--night),rgba(10,23,32,0) var(--dim))}
+  .forge-words{position:absolute;z-index:3;left:calc(100% - 680*var(--u));right:max(var(--side),calc(63*var(--u)));top:calc(124*var(--u));transition:opacity .35s,visibility .35s;text-shadow:0 0 .35em rgba(5,10,14,.9),0 0 .9em rgba(5,10,14,.7)}
+  .forge h2{font-size:max(calc(43*var(--u)),1.88rem);line-height:1.1}
+  .forge-lore{margin-top:calc(16*var(--u));font-size:max(calc(20*var(--u)),1.025rem);line-height:1.5}
+  .forge-cue{margin-top:.6em;font-size:max(calc(22*var(--u)),1.125rem);line-height:1.35}
+  .forge-words .forge-demo{margin-top:.45em;font-size:max(calc(19*var(--u)),1rem);line-height:1.45}.forge-demo span{display:block}
+  .forge-words .motion{margin-top:.6em}
+  .forge[data-chosen] .forge-words{opacity:0;visibility:hidden}
+  .forge-told{animation:forge-in .5s both}
+  .forge-name{position:absolute;z-index:3;top:calc(32*var(--u));left:calc(100% - 905*var(--u));right:calc(max(var(--side),63*var(--u)) + 6rem + 27px);display:flex;align-items:baseline;gap:16px;white-space:nowrap;line-height:1.2;text-shadow:0 0 .4em rgba(5,10,14,.95),0 0 1em rgba(5,10,14,.8)}
+  .forge-name::before{content:"";flex:0 1 calc(540*var(--u) - .46*var(--fw) - 16px)}
+  .forge-n{flex:none;font-size:max(calc(36*var(--u)),1.85rem)}.forge-style{flex:none;font-size:max(calc(20*var(--u)),1.025rem)}
+  .forge-fight{z-index:2;top:var(--fy);height:var(--fh);width:var(--fw);left:calc(var(--m) - var(--fw)/2)}
+  .forge-mist{z-index:1;top:calc(var(--fy) + 6*var(--u));height:calc(var(--fh) - 16*var(--u));left:calc(var(--m) - 355*var(--u));width:calc(680*var(--u))}
+  .forge-line{position:absolute;z-index:3;top:calc(512*var(--u));left:calc(100% - 720*var(--u));width:calc(710*var(--u));text-align:center;font-size:max(calc(21*var(--u)),1.075rem);line-height:1.35;text-shadow:0 0 .4em rgba(5,10,14,.95),0 0 1em rgba(5,10,14,.8)}
+  .forge-say{position:absolute;z-index:3;left:0;bottom:0;width:calc(100% - 730*var(--u));padding:calc(96*var(--u)) 0 calc(20*var(--u)) max(var(--side),min(calc(150*var(--u)),var(--dim)));display:grid;grid-template-columns:minmax(0,calc(560*max(var(--u),.82px))) auto;justify-content:start;align-items:end;column-gap:8px;text-shadow:0 0 .4em rgba(5,10,14,.95)}
+  .forge-say::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgba(5,10,14,0),rgba(5,10,14,.84) calc(110*var(--u)));-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 90*var(--u)),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 90*var(--u)),transparent)}
+  .forge-said{font-size:max(calc(21*var(--u)),1.075rem);line-height:1.42;color:var(--bone)}
+  .forge-say .forge-demo{grid-column:1;margin-top:.7em;font-size:max(calc(17.5*var(--u)),1rem);line-height:1.4}
+  .forge-acts{grid-column:2;grid-row:1/3;flex-direction:column;align-items:flex-start}
+}
+/* ---------- upright: headline, Rodric and the bench, then what the chosen one does ---------- */
+@media (max-width:900px) and (max-aspect-ratio:1/1),(max-width:640px){
+  .forge-stage{--w:min(100vw,max(66svh,380px));--q:calc(var(--w)/390);--rest:318;--dim:clamp(0px,calc((100vw - var(--w))*999),40px);--in:max(20px,calc((100vw - 560px)/2));display:flex;flex-direction:column;padding-bottom:40px}
+  .forge[data-chosen] .forge-stage{--rest:244}
+  .forge-words{display:contents}
+  .forge h2{order:1;max-width:8.1em;padding:max(22px,calc(2.3rem - 15px)) 0 10px;margin-left:var(--in);font-size:min(33px,calc(35*var(--q)),2.6rem);line-height:1.1}
+  .forge-scene{order:2;position:relative;overflow:hidden;overflow:clip;height:calc((var(--rest) + 58)*var(--q) + 30px);transition:height .45s cubic-bezier(.2,.8,.25,1)}
+  .forge-pic{top:0;left:calc(50% - .5333*var(--w));width:calc(1.5289*var(--w))}
+  .forge-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night),rgba(10,23,32,.72) calc(var(--soft)*.3),rgba(10,23,32,.28) calc(var(--soft)*.66),rgba(10,23,32,0) var(--soft));--soft:clamp(0px,calc((50vw - .5333*var(--w))*999),60px)}      /* where the window is wider than the picture, the picture begins softly */
+  .forge-smoke,.forge-shade{display:none}
+  .forge-light{left:calc(50% + ((var(--from-left) - 195)*.6 + 2)*var(--q));top:calc((var(--rest) - 80)*var(--q));width:calc(748*var(--q));height:calc(660*var(--q))}
+  .forge[data-chosen=warden] .forge-light.warden,.forge[data-chosen=focus] .forge-light.focus,.forge[data-chosen=razor] .forge-light.razor{opacity:.62}
+  .forge-bench{left:0;right:0;bottom:calc(30px - 14*var(--q));height:calc(102*var(--q));background:url(f/bench-tall.webp) 50% 0/max(100%,var(--w)) 100% no-repeat}
+  .forge-pool{--c:calc(var(--ph)*var(--q));left:calc(50% + (var(--from-left) - 195)*var(--q));bottom:calc(14*var(--q) + 30px - var(--c)*.455);transform:translateX(-48%)}
+  .forge-crystals li{--c:calc(var(--ph)*var(--q));left:calc(50% + (var(--from-left) - 195)*var(--q));bottom:calc(14*var(--q) + 30px)}
+  .forge[data-chosen] .forge-crystals li,.forge[data-chosen] .forge-pool{--c:calc(var(--ph)*var(--q)*.84)}
+  .forge-crystals button{left:calc(-43*var(--q));width:calc(86*var(--q));top:calc(-104*var(--q));height:calc(118*var(--q) + 28px)}
+  .forge-ground{top:calc(104*var(--q) - var(--c)*.14)}
+  .forge-crystals img{top:calc(104*var(--q) - var(--c)*.955)}
+  .forge-glow{top:calc(104*var(--q) - var(--c)*1.94)}
+  .forge-label{bottom:3px;font-size:min(calc(16.2*var(--q)),1.15rem)}
+  .forge-haze{left:0;right:0;bottom:calc(20*var(--q) + 30px);height:calc(118*var(--q));opacity:.68}
+  .forge-fade{inset:0;background:linear-gradient(var(--night),rgba(10,23,32,0) 20px),linear-gradient(0deg,var(--night) 12px,rgba(10,23,32,0) 30px),linear-gradient(90deg,var(--night),rgba(10,23,32,0) var(--dim)),linear-gradient(270deg,var(--night),rgba(10,23,32,0) var(--dim))}
+  .forge-cue,.forge-words .forge-demo,.forge-lore,.forge-words .motion{order:3;margin:0 var(--in)}
+  .forge-cue{padding-top:12px;font-size:1.1875rem;line-height:1.35}.forge-words .motion{align-self:flex-start;margin-top:8px}
+  .forge-words .forge-demo{margin-top:4px;font-size:1.0625rem;line-height:1.42}.forge-lore{margin-top:10px;font-size:1.0625rem;line-height:1.42}
+  .forge[data-chosen] .forge-words>:not(h2){display:none}
+  .forge-told{order:3;display:flex;flex-direction:column;position:relative;padding:0 var(--in);animation:forge-in .5s both}
+  .forge-say,.forge-acts{display:contents}.forge-line,.forge-said,.forge-say .forge-demo{order:2}      /* one column: the sound sign in the corner, the play button in its own row under the fight (Astra 1-1: it lay on the words) */
+  .forge-acts .sound{position:absolute;z-index:4;right:calc(var(--in) - 10px);top:-1px}.forge-acts .motion{order:1;align-self:center;position:relative;z-index:4;margin:2px 0 6px}
+  .forge-name{padding-right:52px;font-size:1.1875rem;line-height:1.3}.forge-n{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.forge-style{color:var(--flame)}
+  .forge-fight{position:relative;z-index:2;height:calc(202*var(--q));width:calc(242*var(--q));margin:-2px auto 0}
+  .forge-mist{z-index:1;top:calc(1.55rem + 4px);left:0;right:0;height:calc(192*var(--q))}
+  .forge-line{position:relative;z-index:3;margin-top:2px;font-size:1.1875rem;line-height:1.3;text-wrap:balance}
+  .forge-said{margin-top:4px;font-size:1.0625rem;line-height:1.4}.forge-say .forge-demo{margin-top:8px;font-size:1rem;line-height:1.4}
+}
+@media (max-width:640px) and (max-height:700px) and (orientation:portrait){.forge[data-chosen] .forge-stage{--rest:234}}      /* ten points less picture: the third line of his words has room */
+@media (max-width:640px) and (max-height:600px) and (orientation:portrait){.forge[data-chosen] .forge-stage{--rest:206}}
+@media (max-width:380px){.forge h2{padding-top:max(32px,calc(2.3rem - 15px))}}      /* the second line of the headline stays clear of the Wishlist button */
+/* the scene is taller than the screen (a phone held sideways, or very large text; forge.js sets "low"): sound and play button stand beside the fight, and the words start higher, clear of the crystals */
+.forge.low .forge-acts{position:absolute;bottom:calc(900*var(--u) - var(--fy) - 112px);left:calc(100% + 365*var(--u) - var(--fw)/2 - 50px);height:96px;justify-content:flex-start;flex-wrap:nowrap}
+@media (min-height:600px){.forge.low .forge-acts{bottom:calc(900*var(--u) - var(--fy) - 128px)}}
+.forge.low .forge-words{top:calc(54*var(--u))}.forge.low h2{max-width:9.2em}
+/* a very small phone held sideways: the sound sign stays clear of the Wishlist button, and the picture takes its new height at once, so that the page moves to the right place */
+@media (max-width:640px) and (max-height:480px) and (orientation:landscape){.forge-acts .sound{right:calc(var(--in) + 7.5rem)}.forge-scene{transition:none}.forge .forge-n{position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin-right:.3em}.forge .forge-style{color:#dbe5ea;font-size:1.0625rem}}
+/* a phone held sideways: the name stands over its sentence, because the line at the top has scrolled away */
+@media (max-height:480px) and (min-width:641px){.forge.low .forge-name{top:calc(512*var(--u) - 1.32rem);left:calc(100% - 720*var(--u));right:auto;width:calc(710*var(--u));justify-content:center;gap:9px}.forge.low .forge-name::before{display:none}.forge.low .forge-n{font-size:1.1rem}.forge.low .forge-style{font-size:.95rem}}
+@keyframes forge-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.forge-crystals img,.forge-ground,.forge-light,.forge-pool,.forge-glow,.forge-label,.forge-clip,.forge-pic video,.forge-words{transition:none!important}.forge-scene{transition:none!important}.forge-told{animation:none!important}}

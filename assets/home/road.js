@@ -20,7 +20,7 @@
   function show(k) { lit = k; marks.forEach(function (m, i) { m.classList.toggle("near", i === k); }); }
   function spot(i) { var m = marks[i], x = 0, y = parseFloat(getComputedStyle(m).paddingTop) + 7 - m.offsetHeight / 2, e = m; while (e && e !== land) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x: x, y: y }; }
   function fill(i) {
-    at = i; var k = stops[i].getAttribute("data-place"); name.textContent = stops[i].querySelector("h3").textContent; text.textContent = stops[i].querySelector("p").textContent; marks[i].classList.add("been"); prev.hidden = i === 0; next.hidden = i === stops.length - 1;
+    at = i; var k = stops[i].getAttribute("data-place"); if (window.FWFunnel) window.FWFunnel.place(k); name.textContent = stops[i].querySelector("h3").textContent; text.textContent = stops[i].querySelector("p").textContent; marks[i].classList.add("been"); prev.hidden = i === 0; next.hidden = i === stops.length - 1;
     film.classList.remove("on"); film.pause(); still.src = HERE + "i/road-" + k + ".webp"; roll();
   }
   function roll() { if (at < 0) return; if (!M.on()) { film.classList.remove("on"); film.pause(); return; } var f = HERE + "m/road-" + stops[at].getAttribute("data-place") + ".mp4"; if (film.src !== f) film.src = f; M.play(film, move); }

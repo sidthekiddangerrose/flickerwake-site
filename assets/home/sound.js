@@ -38,5 +38,5 @@ window.FWSound = (function () {
     function show(v) { b.setAttribute("aria-pressed", v ? "true" : "false"); b.setAttribute("aria-label", "Sound"); b.title = v ? "Sound is on" : "Sound is off"; }
     b.addEventListener("click", function (e) { e.stopPropagation(); set(!on); }); told.push(show); show(on); return b;
   }
-  return { wake: wake, play: play, hush: hush, say: say, quiet: quiet, set: set, button: button, isOn: function () { return on; }, onChange: function (f) { told.push(f); }, load: fetchClips, clips: clips };
+  return { wake: wake, play: play, hush: hush, say: say, quiet: quiet, now: function () { return busy && !voice.paused && !voice.ended ? voice.src : ""; }, set: set, button: button, isOn: function () { return on; }, onChange: function (f) { told.push(f); }, load: fetchClips, clips: clips };
 })();

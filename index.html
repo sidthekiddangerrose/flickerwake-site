@@ -30,14 +30,14 @@
   <link rel="icon" href="/assets/img/icon-rune-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/assets/img/icon-rune-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="/assets/img/icon-rune-180.png" sizes="180x180">
-  <link rel="stylesheet" href="/assets/home/bar.css?v=af7de"><link rel="stylesheet" href="/assets/home/motion.css?v=d8adf">
-  <link rel="stylesheet" href="/assets/home/page.css?v=f2ae8"><link rel="stylesheet" href="/assets/home/road.css?v=137a7"><link rel="stylesheet" href="/assets/home/hunt.css?v=88ee4"><link rel="stylesheet" href="/assets/home/ring.css?v=2dfad">
-  <script src="/assets/home/from.js?v=57273" defer></script>
+  <link rel="stylesheet" href="/assets/home/bar.css?v=8a330"><link rel="stylesheet" href="/assets/home/motion.css?v=d8adf">
+  <link rel="stylesheet" href="/assets/home/page.css?v=b2a9f"><link rel="stylesheet" href="/assets/home/road.css?v=137a7"><link rel="stylesheet" href="/assets/home/hunt.css?v=88ee4"><link rel="stylesheet" href="/assets/home/ring.css?v=4eae3"><link rel="stylesheet" href="/assets/home/forge.css?v=e0d01">
+  <script src="/assets/home/from.js?v=57273" defer></script><script src="/assets/home/funnel.js?v=4b124" defer></script>
   <script src="/assets/home/motion.js?v=86e6b" defer></script>
-  <script src="/assets/home/sound.js?v=0101a" defer></script>
+  <script src="/assets/home/sound.js?v=d96d3" defer></script>
   <script src="/assets/home/hit.js?v=2dd5a" defer></script>
-  <script src="/assets/home/bar.js?v=40b7d" defer></script>
-  <script src="/assets/home/page.js?v=0101a" defer></script><script src="/assets/home/road.js?v=1f975" defer></script><script src="/assets/home/hunt.js?v=7c508" defer></script><script src="/assets/home/ring.js?v=59969" defer></script>
+  <script src="/assets/home/bar.js?v=bb485" defer></script>
+  <script src="/assets/home/page.js?v=0101a" defer></script><script src="/assets/home/road.js?v=b2404" defer></script><script src="/assets/home/hunt.js?v=7c508" defer></script><script src="/assets/home/ring.js?v=3ec6a" defer></script><script src="/assets/home/forge.js?v=ac07c" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -98,6 +98,49 @@
           <p class="duel-say" role="status" aria-live="polite"></p>
         </div>
       </div>
+    </section>
+
+    <section class="forge" id="forge" aria-labelledby="forge-title">
+      <div class="forge-stage">
+        <div class="forge-words">
+          <h2 id="forge-title">Which crystal would you carry?</h2>
+          <p class="forge-lore">The war burned the forge-houses. Rodric still forges crystals of old ring-fire, and he binds one to you.</p>
+          <p class="forge-cue" hidden><span class="by-mouse">Click a crystal to see what it does.</span><span class="by-touch">Tap a crystal to see what it does.</span></p>
+          <p class="forge-demo"><span>You choose one crystal in the demo.</span> <span>The full game adds a second kind, twelve pairs in all.</span></p>
+        </div>
+        <div class="forge-scene">
+          <div class="forge-pic"><img src="/assets/home/f/rodric.webp" srcset="/assets/home/f/rodric-s.webp 1080w, /assets/home/f/rodric.webp 1928w" sizes="(max-width:900px) and (max-aspect-ratio:1/1) 153vw, (max-width:640px) 153vw, 180vh" width="1928" height="1076" alt="Rodric the runeforger at his workbench, a hammer in one hand, carving a glowing ring into a stone." loading="lazy" decoding="async"></div>
+          <span class="forge-smoke"></span><span class="forge-shade"></span>
+          <span class="forge-light ember"></span><span class="forge-light warden"></span><span class="forge-light focus"></span><span class="forge-light razor"></span>
+          <span class="forge-bench"></span>
+          <span class="forge-pool ember"></span><span class="forge-pool warden"></span><span class="forge-pool focus"></span><span class="forge-pool razor"></span>
+          <span class="forge-fade"></span>
+          <ul class="forge-crystals" role="list">
+            <li class="ember"><button type="button" data-crystal="ember" aria-pressed="false"><span class="forge-ground"></span><span class="forge-glow"></span><img src="/assets/home/f/ember.webp" width="204" height="424" alt="" loading="lazy" decoding="async"><span class="forge-label">Emberfang</span></button></li>
+            <li class="warden"><button type="button" data-crystal="warden" aria-pressed="false"><span class="forge-ground"></span><span class="forge-glow"></span><img src="/assets/home/f/warden.webp" width="347" height="424" alt="" loading="lazy" decoding="async"><span class="forge-label">Warden</span></button></li>
+            <li class="focus"><button type="button" data-crystal="focus" aria-pressed="false"><span class="forge-ground"></span><span class="forge-glow"></span><img src="/assets/home/f/focus.webp" width="226" height="424" alt="" loading="lazy" decoding="async"><span class="forge-label">Keystone</span></button></li>
+            <li class="razor"><button type="button" data-crystal="razor" aria-pressed="false"><span class="forge-ground"></span><span class="forge-glow"></span><img src="/assets/home/f/razor.webp" width="344" height="424" alt="" loading="lazy" decoding="async"><span class="forge-label">Razor</span></button></li>
+          </ul>
+          <span class="forge-haze"></span>
+        </div>
+        <p class="sr forge-heard" role="status"></p>
+        <div class="forge-told" hidden>
+          <h3 class="forge-name"><span class="forge-n"></span> <span class="forge-style"></span></h3>
+          <div class="forge-mist"></div><div class="forge-fight"></div>
+          <p class="forge-line"></p>
+          <div class="forge-say">
+            <p class="forge-said"></p>
+            <p class="forge-demo"><span>You choose one crystal in the demo.</span> <span>The full game adds a second kind, twelve pairs in all.</span></p>
+            <div class="forge-acts"></div>
+          </div>
+        </div>
+      </div>
+      <dl class="forge-list">
+        <div data-about="ember"><dt>Emberfang</dt><dd class="style">Pressure and aggression</dd><dd class="does">A good hit earns a second hit.</dd><dd class="says">Rodric: “The Emberfang. Land a Strong or Perfect hit and you get a second bar. Hit that one for extra damage.”</dd></div>
+        <div data-about="warden"><dt>Warden</dt><dd class="style">Survival through skill</dd><dd class="does">More health, and a Perfect Guard gives some back.</dd><dd class="says">Rodric: “The Warden. Five more health, and a Perfect Guard heals you one. Not exciting. Keeps you alive.”</dd></div>
+        <div data-about="focus"><dt>Keystone</dt><dd class="style">Focused power</dd><dd class="does">Save up your Focus, then spend it all on one blow.</dd><dd class="says">Rodric: “The Keystone. Get to four Focus, then Focus again. Big hit. Time it badly and it’s a small one.”</dd></div>
+        <div data-about="razor"><dt>Razor</dt><dd class="style">High risk, high reward</dd><dd class="does">Perfect hits land harder. Anything less hits softer.</dd><dd class="says">Rodric: “The Razor. Perfect hits do thirty percent more. Everything else does fifteen percent less, Strong included. Don’t pick it if your hands shake.”</dd></div>
+      </dl>
     </section>
 
     <section class="people" id="people" aria-labelledby="people-title">
@@ -206,7 +249,7 @@
         <h3>Explore by looking closely</h3>
         <p>Click or type to move, look and search. Every scene hides relics, clues and paths, recorded in your map and journal.</p>
         <h3>Forge your rune crystals</h3>
-        <p>Pair a primary and a secondary crystal to change how your attacks burn.</p>
+        <p>In the full game, pair a primary and a secondary crystal to change how your attacks burn.</p>
         <h3>Keep the flame alive</h3>
         <p>Travel, rest and defeat all feed or drain your Ember Flame, and the flame fuels your strength.</p>
       </div>
