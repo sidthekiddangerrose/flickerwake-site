@@ -212,7 +212,7 @@
     function over(won) {
       if (window.FWFunnel) window.FWFunnel.finish(won);
       var my = run; bar = null; state("over"); call.className = "duel-call"; if (won) { show("fall", 0, 1.25); hits.fall(); snd.play("fall", { gain: 0.75 }); } tell(won ? "The Ash Wolf falls." : "You fall.", true);
-      return wait(won ? 2600 : 500).then(function () { if (my !== run) return; $(".duel-end-h").textContent = won ? "The Ash Wolf falls" : "You fall"; $(".duel-end-p").textContent = won ? "Every fight in Flickerwake runs on this timing." : "Try Guard. The closer the two markers are when you press, the less the bite costs."; $(".duel-again").textContent = won ? "Fight again" : "Try again"; var go = $(".duel-end a"); go.href = go.href.replace(/utm_content=[a-z-]+/, "utm_content=" + (won ? "fight-won" : "fight-lost")); end.hidden = false; $(".duel-end-h").focus({ preventScroll: true }); });
+      return wait(won ? 2600 : 500).then(function () { if (my !== run) return; $(".duel-end-h").textContent = won ? "The Ash Wolf falls" : "You fall"; $(".duel-end-p").textContent = won ? "Every fight in Flickerwake runs on this timing." : "Try Guard. The closer the two markers are when you press, the less the bite costs."; $(".duel-again").textContent = won ? "Fight again" : "Try again"; var go = $(".duel-wish"); go.href = go.href.replace(/utm_content=[a-z-]+/, "utm_content=" + (won ? "fight-won" : "fight-lost")); end.hidden = false; $(".duel-end-h").focus({ preventScroll: true }); });
     }
     function begin(again) {
       if (again && window.FWFunnel) window.FWFunnel.retry();
